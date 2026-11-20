@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-18T22:21:28.7997273+03:30",
+  "title": "Design System: Ghost Hunter",
+  "extensions": {
+    "colorMeta": {
+      "archive-brass": { "role": "primary", "displayName": "Archive Brass", "tonalRamp": ["#2A2100", "#3B2D00", "#51420F", "#735B1E", "#A88B48", "#D8BB78", "#F2D990", "#FFF4CC"] },
+      "spectral-teal": { "role": "secondary", "displayName": "Spectral Teal", "tonalRamp": ["#00201B", "#00382F", "#075044", "#176B5D", "#429483", "#74D0BD", "#A8EFDB", "#E1FFF5"] },
+      "signal-coral": { "role": "tertiary", "displayName": "Signal Coral", "tonalRamp": ["#3B0802", "#5D160C", "#7B2B1F", "#9A4031", "#C36A59", "#FFB3A2", "#FFDAD2", "#FFF1ED"] },
+      "darkroom-ground": { "role": "neutral", "displayName": "Darkroom Ground", "tonalRamp": ["#110E15", "#17131D", "#201B25", "#251F2A", "#302A35", "#4C444F", "#9B909E", "#ECE3EE"] },
+      "archive-ground": { "role": "neutral", "displayName": "Archive Ground", "tonalRamp": ["#211A20", "#4C434A", "#7C717A", "#CFC4CC", "#EEE4DE", "#F4EAE4", "#FAF0EA", "#FFF8F2"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Detector State", "purpose": "The three live detector states only." },
+      "body": { "displayName": "Field Copy", "purpose": "Instructions, evidence explanations, and limitations." },
+      "label": { "displayName": "Measurement Label", "purpose": "Controls, units, timestamps, and tabular data." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "state-change", "value": "220ms", "purpose": "Detector color and state crossfade." },
+      { "name": "radar-cycle", "value": "3000ms linear", "purpose": "Live sampling sweep; disabled when Android removes animations." }
+    ],
+    "breakpoints": [
+      { "name": "expanded", "value": "840dp" },
+      { "name": "content-max", "value": "1240dp" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Material filled action used for calibration and primary capture tasks.",
+      "html": "<button class=\"ds-primary\">Calibrate empty room</button>",
+      "css": ".ds-primary{min-height:48px;padding:0 24px;border:0;border-radius:12px;background:#D8BB78;color:#3B2D00;font:600 14px Roboto,sans-serif}.ds-primary:focus-visible{outline:3px solid #74D0BD;outline-offset:2px}.ds-primary:active{background:#A88B48}"
+    },
+    {
+      "name": "Tonal Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat work-area container for evidence, settings, and protocols.",
+      "html": "<section class=\"ds-panel\"><h3>Live evidence</h3><p>Variance 1.24 dBm²</p></section>",
+      "css": ".ds-panel{padding:20px;border-radius:16px;background:#201B25;color:#ECE3EE;font-family:Roboto,sans-serif}.ds-panel h3{margin:0 0 16px;font-size:16px}.ds-panel p{margin:0;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Live Status Tag",
+      "kind": "chip",
+      "description": "Compact, literal connection status inside the live field.",
+      "html": "<span class=\"ds-live\">Live WiFi</span>",
+      "css": ".ds-live{display:inline-flex;min-height:32px;align-items:center;padding:0 10px;border-radius:10px;background:rgba(116,208,189,.14);color:#74D0BD;font:700 12px Roboto,sans-serif}"
+    },
+    {
+      "name": "Measurement Field",
+      "kind": "input",
+      "description": "Material field used to record one physical trial outcome.",
+      "html": "<label class=\"ds-field\">Run 1 result<select><option>Not run yet</option></select></label>",
+      "css": ".ds-field{display:grid;gap:6px;color:#ECE3EE;font:500 12px Roboto,sans-serif}.ds-field select{min-height:48px;padding:0 12px;border:1px solid #4C444F;border-radius:12px;background:#251F2A;color:#ECE3EE;font:400 14px Roboto,sans-serif}.ds-field select:focus-visible{outline:3px solid #74D0BD;outline-offset:2px}"
+    },
+    {
+      "name": "Presence State",
+      "kind": "custom",
+      "description": "Large text state paired with a literal cause; color never stands alone.",
+      "html": "<div class=\"ds-presence\"><strong>PRESENCE DETECTED</strong><span>RSSI motion exceeded the trigger threshold</span></div>",
+      "css": ".ds-presence{display:grid;gap:6px;text-align:center;color:#ECE3EE;font-family:Roboto,sans-serif}.ds-presence strong{color:#FFB3A2;font-size:28px;font-weight:800;letter-spacing:-.8px}.ds-presence span{font-size:14px;opacity:.78}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Darkroom Evidence Recorder",
+    "overview": "Ghost Hunter uses the visual discipline of a field evidence contact sheet without pretending to be a certified laboratory tool. Expression stays inside Material 3 structure, with the live radar as the one authored visual moment.",
+    "keyCharacteristics": ["One dominant live state field before settings or protocol detail.", "Warm brass for primary action, teal for clear/live state, coral for detected presence.", "Tonal layers instead of decorative shadows.", "Tabular numerals for measurements and timestamps.", "Literal evidence language even when labels carry the Ghost Hunter theme."],
+    "rules": [
+      { "name": "The Evidence Color Rule", "body": "Teal and coral communicate measured state, never decoration. Text always names the state so color is not the sole signal.", "section": "colors" },
+      { "name": "The Literal Label Rule", "body": "Themed language may name sensitivity, but every value, action, unit, and error remains technically explicit.", "section": "typography" },
+      { "name": "The Tonal Depth Rule", "body": "Raise importance by moving through surface-container roles, not by adding glow or ambient card shadows.", "section": "elevation" }
+    ],
+    "dos": ["Do lead with detector state and the measurement behind it.", "Do use standard Material controls and Android lifecycle behavior.", "Do preserve both dark and light tonal systems.", "Do keep units, pending evidence, and known limitations visible."],
+    "donts": ["Don't use horror ornament, fake paranormal claims, or unexplained glow.", "Don't use coral for anything except presence or related warnings.", "Don't hide field results, settings, or calibration context from exports.", "Don't let backgrounded or interrupted runs appear continuous."]
+  }
+}
