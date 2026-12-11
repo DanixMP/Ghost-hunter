@@ -28,22 +28,23 @@ The phone remains connected to a router or second-phone hotspot and is placed st
 
 ## Capabilities and Constraints
 
-- Android only.
+- Android for real Wi-Fi measurements; Chrome previews the interface with simulated readings.
 - Reads the current WiFi connection's RSSI without active network scans.
 - Uses rolling variance, calibrated thresholds, hysteresis, and a presence hold.
 - Supports synthetic and CSV replay signal sources for laptop testing.
 - Persists calibration and detector settings locally.
 - Logs samples and experiment outcomes to CSV for sharing.
+- Provides Educational, Paranormal Field Tool, and Cinematic Ghost Hunt themes over the same detector behavior.
 - Device RSSI refresh rates vary and must be measured on real hardware.
 - A stationary person and motion far from the phone-router path may not be detected.
 
 ## Brand Commitments
 
-The product name is Ghost Hunter. Its themed language may be spooky, but evidence, limitations, errors, and controls remain literal and clear.
+The product name is Ghost Hunter. Educational is the default interface and explains detector decisions. Paranormal Field Tool and Cinematic Ghost Hunt are selectable presentation themes. Themed language may be spooky, but evidence, limitations, errors, and controls remain literal and clear.
 
 ## Evidence on Hand
 
-The project plan is `../GHOSTHUNTER_Plan.md`. No physical-device measurements or completed real-world experiment results exist yet and they must not be fabricated.
+The project plan is `../GHOSTHUNTER_Plan.md`. Initial device testing found that passing and sustained presence can trigger detection, but detection should be more aggressive and perceived latency may come from sample delivery or rolling-window duration. No numeric device measurements have been supplied, so they must not be fabricated.
 
 ## Product Principles
 

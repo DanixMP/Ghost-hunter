@@ -1,9 +1,6 @@
-import 'dart:io';
-
-import 'package:path_provider/path_provider.dart';
-
 import '../detector/detector.dart';
 import '../models/field_trial.dart';
+import 'log_store.dart';
 
 class LogSessionMetadata {
   const LogSessionMetadata({
@@ -22,61 +19,48 @@ class LogSessionMetadata {
 }
 
 class CsvLogger {
-  IOSink? _sink;
-  File? _activeFile;
-  File? _latestFile;
+  LogDocument? _activeFile;
+  LogDocument? _latestFile;
   LogSessionMetadata? _metadata;
 
-  bool get isLogging => _sink != null;
+  bool get isLogging => _activeFile != null;
 
-  File? get latestFile => _latestFile;
+  LogDocument? get latestFile => _latestFile;
 
   Future<void> initialize() async {
-    final directory = await _logsDirectory(create: false);
-    if (!await directory.exists()) {
-      return;
-    }
-    final logs = await directory
-        .list()
-        .where((entity) => entity is File && entity.path.endsWith('.csv'))
-        .cast<File>()
-        .where((file) => file.path.contains('ghost_hunter_'))
-        .toList();
-    logs.sort((left, right) => left.path.compareTo(right.path));
-    if (logs.isNotEmpty) {
-      _latestFile = logs.last;
+    try {
+      _latestFile = await findLatestLog();
+    } on Object {
+      _latestFile = null;
     }
   }
 
-  Future<File> start(LogSessionMetadata metadata) async {
-    if (_activeFile != null) {
-      return _activeFile!;
+  Future<LogDocument> start(LogSessionMetadata metadata) async {
+    final active = _activeFile;
+    if (active != null) {
+      return active;
     }
-    final directory = await _logsDirectory();
     final now = DateTime.now().toUtc();
     final stamp = now.toIso8601String().replaceAll(':', '-');
-    final file = File(
-      '${directory.path}${Platform.pathSeparator}ghost_hunter_$stamp.csv',
-    );
-    final sink = file.openWrite();
-    sink.writeln(
+    final document = await openLog(
+      'ghost_hunter_$stamp.csv',
       'timestamp,rssi,variance,on_threshold,off_threshold,state,window_fill,source,'
-      'window_size,hold_seconds,threshold_multiplier,baseline_variance,calibrated_at',
+          'window_size,hold_seconds,threshold_multiplier,baseline_variance,calibrated_at',
     );
-    _activeFile = file;
-    _latestFile = file;
-    _sink = sink;
+    _activeFile = document;
+    _latestFile = document;
     _metadata = metadata;
-    return file;
+    return document;
   }
 
   void write(DetectorResult result) {
-    final sink = _sink;
+    final document = _activeFile;
     final metadata = _metadata;
-    if (sink == null || metadata == null) {
+    if (document == null || metadata == null) {
       return;
     }
-    sink.writeln(
+    appendLogLine(
+      document,
       [
         result.sample.timestamp.toUtc().toIso8601String(),
         result.sample.rssi,
@@ -95,29 +79,21 @@ class CsvLogger {
     );
   }
 
-  Future<File?> stop() async {
-    final sink = _sink;
-    final file = _activeFile;
-    _sink = null;
+  Future<LogDocument?> stop() async {
+    final document = _activeFile;
     _activeFile = null;
     _metadata = null;
-    if (sink != null) {
-      await sink.flush();
-      await sink.close();
+    if (document != null) {
+      await closeLog(document);
     }
-    return file;
+    return document;
   }
 
-  Future<File> writeFieldTrials(FieldTrialResults results) async {
-    final directory = await _logsDirectory();
-    final file = File(
-      '${directory.path}${Platform.pathSeparator}field_trial_results.csv',
-    );
-    final sink = file.openWrite();
-    sink.writeln('scenario,expected,run,outcome');
+  Future<LogDocument> writeFieldTrials(FieldTrialResults results) async {
+    final buffer = StringBuffer('scenario,expected,run,outcome\n');
     for (final scenario in fieldScenarios) {
       for (var run = 0; run < 3; run += 1) {
-        sink.writeln(
+        buffer.writeln(
           [
             _escape(scenario.title),
             _escape(scenario.expected),
@@ -127,22 +103,11 @@ class CsvLogger {
         );
       }
     }
-    await sink.flush();
-    await sink.close();
-    return file;
+    return writeLog('field_trial_results.csv', buffer.toString());
   }
 
   Future<void> dispose() async {
     await stop();
-  }
-
-  Future<Directory> _logsDirectory({bool create = true}) async {
-    final root = await getApplicationDocumentsDirectory();
-    final directory = Directory('${root.path}${Platform.pathSeparator}logs');
-    if (create) {
-      await directory.create(recursive: true);
-    }
-    return directory;
   }
 
   static String _escape(String value) {

@@ -41,6 +41,7 @@ class AppController extends ChangeNotifier {
   StreamSubscription<SignalSample>? _subscription;
   Timer? _calibrationTimer;
   Timer? _auditTimer;
+  Timer? _freshnessTimer;
   DateTime? _calibrationStartedAt;
   DateTime? _calibrationEndsAt;
   DateTime? _auditStartedAt;
@@ -48,6 +49,8 @@ class AppController extends ChangeNotifier {
   int? _auditLastRssi;
   int _auditSamples = 0;
   int _auditChangedReadings = 0;
+  DateTime? _previousSampleAt;
+  Duration? _sampleInterval;
   final List<int> _calibrationSamples = [];
   bool _disposed = false;
   bool _paused = false;
@@ -63,12 +66,44 @@ class AppController extends ChangeNotifier {
   SignalAuditSummary? latestAudit;
   DetectorResult? latestResult;
   final List<DetectorResult> history = [];
+  final ValueNotifier<GhostHunterVisualTheme> _visualThemeNotifier =
+      ValueNotifier(GhostHunterVisualTheme.educational);
+
+  ValueListenable<GhostHunterVisualTheme> get visualThemeListenable =>
+      _visualThemeNotifier;
 
   bool get isMonitoring => _signalSource.isRunning;
   bool get isLogging => _logger.isLogging;
   bool get isCalibrating => _calibrationEndsAt != null;
   bool get isAuditing => _auditEndsAt != null;
   double get samplesPerSecond => _rateTracker.samplesPerSecond;
+  Duration? get sampleInterval => _sampleInterval;
+
+  Duration? get sampleAge {
+    final sample = latestResult?.sample;
+    return sample == null ? null : DateTime.now().difference(sample.timestamp);
+  }
+
+  bool get isSignalStale {
+    final age = sampleAge;
+    if (age == null) {
+      return true;
+    }
+    return age.inMilliseconds > _staleLimitMilliseconds;
+  }
+
+  int get _staleLimitMilliseconds {
+    final measuredLimit = (_sampleInterval?.inMilliseconds ?? 0) * 3;
+    return measuredLimit > 2000 ? measuredLimit : 2000;
+  }
+
+  Duration? get estimatedWindowSpan {
+    final rate = samplesPerSecond;
+    if (rate <= 0) {
+      return null;
+    }
+    return Duration(milliseconds: (settings.windowSize / rate * 1000).round());
+  }
 
   Duration get calibrationRemaining => _remaining(_calibrationEndsAt);
   Duration get auditRemaining => _remaining(_auditEndsAt);
@@ -117,6 +152,7 @@ class AppController extends ChangeNotifier {
         if (_disposed) return;
         latestAudit = await _preferences.loadSignalAudit();
         if (_disposed) return;
+        _visualThemeNotifier.value = settings.visualTheme;
       } catch (error) {
         errorMessage = 'Saved experiment data could not be loaded: $error';
       }
@@ -128,7 +164,9 @@ class AppController extends ChangeNotifier {
       if (_disposed) return;
       _syncDetectorConfig();
 
-      if (requestPermission) {
+      if (kIsWeb) {
+        permissionLabel = 'Not required on web';
+      } else if (requestPermission) {
         final status = await Permission.locationWhenInUse.request();
         if (_disposed) return;
         permissionLabel = _permissionDescription(status);
@@ -148,6 +186,7 @@ class AppController extends ChangeNotifier {
         await _signalSource.start();
       }
       if (_disposed) return;
+      _startFreshnessTimer();
       isInitialized = true;
     } catch (error) {
       if (!_disposed) {
@@ -181,6 +220,8 @@ class AppController extends ChangeNotifier {
       return;
     }
     _paused = true;
+    _freshnessTimer?.cancel();
+    _freshnessTimer = null;
     final interrupted = isCalibrating || isAuditing || isLogging;
     _interruptTimedRuns();
     await _signalSource.stop();
@@ -189,6 +230,8 @@ class AppController extends ChangeNotifier {
     }
     _detector.reset();
     _rateTracker.reset();
+    _previousSampleAt = null;
+    _sampleInterval = null;
     latestResult = null;
     if (interrupted) {
       errorMessage =
@@ -209,6 +252,7 @@ class AppController extends ChangeNotifier {
     _rateTracker.reset();
     try {
       await _signalSource.start();
+      _startFreshnessTimer();
     } catch (error) {
       errorMessage = _friendlySignalError(error);
     }
@@ -220,6 +264,25 @@ class AppController extends ChangeNotifier {
       return;
     }
     errorMessage = null;
+    final previousSampleAt = _previousSampleAt;
+    if (previousSampleAt != null &&
+        sample.timestamp.isAfter(previousSampleAt)) {
+      final interval = sample.timestamp.difference(previousSampleAt);
+      if (interval.inMilliseconds > _staleLimitMilliseconds) {
+        _detector.reset();
+        _rateTracker.reset();
+      } else {
+        _sampleInterval = _sampleInterval == null
+            ? interval
+            : Duration(
+                milliseconds:
+                    ((_sampleInterval!.inMilliseconds * 0.75) +
+                            (interval.inMilliseconds * 0.25))
+                        .round(),
+              );
+      }
+    }
+    _previousSampleAt = sample.timestamp;
     _rateTracker.add(sample.timestamp);
     final result = _detector.addSample(sample);
     latestResult = result;
@@ -293,7 +356,7 @@ class AppController extends ChangeNotifier {
       final trialsFile = await _logger.writeFieldTrials(fieldTrials);
       await SharePlus.instance.share(
         ShareParams(
-          files: [XFile(file.path), XFile(trialsFile.path)],
+          files: [file.toXFile(), trialsFile.toXFile()],
           subject: 'Ghost Hunter experiment export',
           text:
               'RSSI samples, detector states, session settings, and field-trial outcomes exported by Ghost Hunter.',
@@ -309,8 +372,8 @@ class AppController extends ChangeNotifier {
   }
 
   void startCalibration() {
-    if (isCalibrating || !isMonitoring) {
-      if (!isMonitoring) {
+    if (isCalibrating || !isMonitoring || isSignalStale) {
+      if (!isMonitoring || isSignalStale) {
         errorMessage = 'Connect to WiFi and restore the live signal first.';
         _notify();
       }
@@ -365,8 +428,8 @@ class AppController extends ChangeNotifier {
   }
 
   void startAudit() {
-    if (isAuditing || !isMonitoring) {
-      if (!isMonitoring) {
+    if (isAuditing || !isMonitoring || isSignalStale) {
+      if (!isMonitoring || isSignalStale) {
         errorMessage = 'Connect to WiFi and restore the live signal first.';
         _notify();
       }
@@ -441,6 +504,15 @@ class AppController extends ChangeNotifier {
     _saveSettingsAndSyncDetector();
   }
 
+  void setVisualTheme(GhostHunterVisualTheme value) {
+    if (settings.visualTheme == value) {
+      return;
+    }
+    settings = settings.copyWith(visualTheme: value);
+    _visualThemeNotifier.value = value;
+    _saveSettingsAndSyncDetector();
+  }
+
   void setTrialOutcome(String scenarioId, int runIndex, TrialOutcome outcome) {
     fieldTrials.setOutcome(scenarioId, runIndex, outcome);
     _persist(_preferences.saveFieldTrials(fieldTrials), 'Field trial result');
@@ -463,6 +535,17 @@ class AppController extends ChangeNotifier {
         },
       ),
     );
+  }
+
+  void _startFreshnessTimer() {
+    _freshnessTimer ??= Timer.periodic(const Duration(seconds: 1), (_) {
+      if (isSignalStale && (isCalibrating || isAuditing)) {
+        _interruptTimedRuns();
+        errorMessage =
+            'The active measurement stopped because WiFi readings became stale. Restore the signal and start again.';
+      }
+      _notify();
+    });
   }
 
   void _interruptTimedRuns() {
@@ -541,6 +624,8 @@ class AppController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _interruptTimedRuns();
+    _freshnessTimer?.cancel();
+    _visualThemeNotifier.dispose();
     unawaited(_subscription?.cancel());
     unawaited(_signalSource.dispose());
     unawaited(_logger.dispose());

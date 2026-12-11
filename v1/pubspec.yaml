@@ -36,6 +36,9 @@ dependencies:
   path_provider: ^2.1.6
   share_plus: 11.1.0
   shared_preferences: 2.5.3
+  neubrutalism_ui: ^2.0.2
+  orient_ui: ^0.7.0
+  animations: ^2.2.0
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +66,15 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+    - assets/fonts/OFL.txt
+
+  fonts:
+    - family: Barlow Semi Condensed
+      fonts:
+        - asset: assets/fonts/BarlowSemiCondensed-Bold.ttf
+          weight: 700
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -1,6 +1,6 @@
 # Ghost Hunter
 
-Ghost Hunter is an Android-only Flutter experiment harness for detecting motion-like changes in the connected WiFi network's RSSI. It does not scan for networks and does not claim to identify a stationary person.
+Ghost Hunter is a Flutter experiment harness for detecting motion-like changes in the connected WiFi network's RSSI on Android. Chrome runs a simulated preview. The app does not scan for networks or claim to identify a stationary person.
 
 ## Features
 
@@ -13,7 +13,11 @@ Ghost Hunter is an Android-only Flutter experiment harness for detecting motion-
 - Synthetic and CSV replay signal sources
 - Two-minute device signal audit
 - Persisted three-run field protocol for all five planned scenarios
-- Responsive Material 3 UI for phone and expanded Android widths
+- Hunt, Tune, and Trials navigation that adapts from phone bar to expanded rail
+- Persistent Educational, Paranormal Field Tool, and Cinematic Ghost Hunt themes
+- A rolling signal scope that echoes incoming samples and marks presence detections
+- Compact page swipes, wide-screen transitions, and animated capture progress that respect reduced-motion settings
+- Live sample freshness, measured window span in Hunt, and an estimated response time in Tune
 
 ## Run
 
@@ -23,6 +27,14 @@ flutter run
 ```
 
 The phone must be connected to a WiFi router or another phone's hotspot. Grant location access if Android requests it, place the detector phone still, and keep the screen open during an experiment.
+
+### Browser preview
+
+```shell
+flutter run -d chrome
+```
+
+Browsers cannot read connected-network RSSI, so the web build substitutes `DemoSignalSource` (`lib/signal/demo_signal_source.dart`): a quiet synthetic baseline broken by periodic motion bursts. Calibration, detection, themes, and the CSV export flow all run normally; CSVs are downloaded through the browser instead of written to app storage, and permission prompts are skipped. This build is for UI work and demos only, not for measurements.
 
 ## Architecture
 

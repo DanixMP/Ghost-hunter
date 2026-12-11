@@ -1,24 +1,25 @@
-# Debug Screen
+# Ghost Hunter App Shell
 
-Mode: Operate. Audience: students and experimenters running an RSSI motion trial on Android. Job: verify the live signal, calibrate an empty room, adjust detection, log evidence, and follow the physical test protocol without hiding limitations.
+Mode: Operate. Audience: students and experimenters running an RSSI motion trial on Android. Job: detect presence, understand each decision, tune the detector, and record repeatable trials without mixing those tasks into one long screen.
 
 ## Direction contract
 
-**THESIS:** A paranormal evidence recorder that behaves like a trustworthy field instrument, refusing both novelty horror chrome and a generic dashboard of equal cards.
+**THESIS:** A detector decision should be legible beside the exact signal window that produced it. Hunt pairs a contact-sheet-inspired signal plate with a practical evidence and capture panel.
 
-**OWN-WORLD:** Deep aubergine and warm archive surfaces use oxidized brass, spectral teal, and signal coral for meaningful state. Material 3 controls remain familiar. Fine measurement rules and exposure-strip history provide density without pretending the app is laboratory-certified.
+**OWN-WORLD:** Educational pairs pale lavender paper with a deep indigo plate, lilac readings, and amber detection marks. Field Tool uses moss and gold; Cinematic uses plum and rose. Condensed display type is reserved for headings, state, and the dial readout.
 
-**STORY:** The user sees detector state and signal quality first, confirms that readings are live, calibrates the empty room, then logs and exports a controlled trial. Synthetic and pending evidence are labeled plainly.
+**STORY:** Read the state and its cause, start or export a capture, then inspect signal history. Tune owns calibration and response; Trials owns the audit and recorded outcomes. The browser labels its synthetic source at all times.
 
-**FIRST VIEWPORT:** On a phone, the app bar leads into a dominant live radar/state field, followed by a compact measurement strip and primary calibration/log actions. Settings and field protocol continue below. On expanded widths, evidence and controls sit beside the live field.
+**FIRST VIEWPORT:** The labeled desktop rail frames the Hunt heading, a wide signal plate to the left of the evidence and recording controls, and a time trace below. Compact widths stack the plate, evidence, and chart above a three-destination navigation bar.
 
-**FORM:** A field-evidence contact sheet, third in the grounded direction list. The signature move is a radar sweep whose pace and color communicate active sampling and presence without replacing numeric state. `seed:b5110bc09732f50a`.
+**FORM:** Long-exposure contact sheets, grounded candidate 3, `seed:84b70ae09c7be21d`. The arc is ordered by time: new readings leave a brief echo and detections leave a distinct mark. There is no free-running sweep. Reduced motion retains static markers and status labels.
 
 **FINISH:** unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 ## Constraints
 
-- Android and Material 3 conventions.
-- Compact and expanded layouts, scalable text, 48 dp touch targets.
-- Color never carries presence state alone.
+- Android Material 3 navigation and controls.
+- Educational is the default and explains live decisions.
+- Themes alter presentation only, never detector calculations or evidence.
+- Color never carries presence or freshness state alone.
 - No fabricated physical measurements.

@@ -43,7 +43,8 @@ class DetectorResult {
     required this.variance,
     required this.threshold,
     required this.offThreshold,
-    required this.windowFill,
+    required this.windowSize,
+    required this.filledSamples,
     required this.stateChanged,
   });
 
@@ -52,9 +53,11 @@ class DetectorResult {
   final double? variance;
   final double threshold;
   final double offThreshold;
-  final double windowFill;
+  final int windowSize;
+  final int filledSamples;
   final bool stateChanged;
 
+  double get windowFill => filledSamples / windowSize;
   bool get isPresent => state == PresenceState.present;
 }
 
@@ -98,7 +101,8 @@ class Detector {
       variance: variance,
       threshold: config.threshold,
       offThreshold: config.offThreshold,
-      windowFill: _window.length / config.windowSize,
+      windowSize: config.windowSize,
+      filledSamples: _window.length,
       stateChanged: previousState != _state,
     );
   }
