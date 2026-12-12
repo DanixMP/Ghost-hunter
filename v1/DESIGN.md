@@ -1,51 +1,50 @@
 ---
 name: Ghost Hunter
-description: A restrained paranormal evidence recorder built as a trustworthy Android field instrument.
+description: A circular Wi-Fi signal scope with three selectable gradient palettes.
 colors:
-  archive-brass: "#D8BB78"
-  spectral-teal: "#74D0BD"
-  signal-coral: "#FFB3A2"
-  darkroom-ground: "#17131D"
-  darkroom-panel: "#201B25"
-  darkroom-panel-high: "#302A35"
-  archive-ground: "#FFF8F2"
-  archive-panel: "#FAF0EA"
-  dark-ink: "#ECE3EE"
-  light-ink: "#211A20"
+  glacier-primary: "#16567F"
+  glacier-panel: "#F8FCFF"
+  glacier-signal: "#8AF1F6"
+  glacier-presence: "#FFD486"
+  ember-primary: "#FFAD89"
+  ember-panel: "#301E22"
+  ember-signal: "#FFB89C"
+  ember-presence: "#FFE393"
+  afterdark-primary: "#CEBCFF"
+  afterdark-panel: "#261C3D"
+  afterdark-signal: "#D6C9FF"
+  afterdark-presence: "#FFB4D9"
 typography:
-  headline:
-    fontFamily: "Roboto, sans-serif"
-    fontWeight: 800
-    letterSpacing: "-0.8px"
-  title:
-    fontFamily: "Roboto, sans-serif"
-    fontWeight: 500
+  display:
+    fontFamily: "Google Sans Flex"
+    fontWeight: 730
   body:
-    fontFamily: "Roboto, sans-serif"
+    fontFamily: "Google Sans Flex"
     fontWeight: 400
-  label:
-    fontFamily: "Roboto, sans-serif"
-    fontWeight: 500
 rounded:
-  control: "12px"
-  panel: "16px"
+  glacier-panel: "20px"
+  ember-panel: "18px"
+  afterdark-panel: "24px"
+  pill: "999px"
 spacing:
-  xs: "6px"
-  sm: "10px"
-  md: "16px"
-  panel: "20px"
-  section: "20px"
+  compact-gutter: "16px"
   expanded-gutter: "32px"
+  panel: "20px"
 components:
-  button-primary:
-    backgroundColor: "{colors.archive-brass}"
-    textColor: "{colors.darkroom-ground}"
-    rounded: "{rounded.control}"
-    height: "48px"
-  panel:
-    backgroundColor: "{colors.darkroom-panel}"
-    textColor: "{colors.dark-ink}"
-    rounded: "{rounded.panel}"
+  glacier-panel:
+    backgroundColor: "{colors.glacier-panel}"
+    textColor: "#14324A"
+    rounded: "{rounded.glacier-panel}"
+    padding: "{spacing.panel}"
+  ember-panel:
+    backgroundColor: "{colors.ember-panel}"
+    textColor: "#FFF2E9"
+    rounded: "{rounded.ember-panel}"
+    padding: "{spacing.panel}"
+  afterdark-panel:
+    backgroundColor: "{colors.afterdark-panel}"
+    textColor: "#F4ECFF"
+    rounded: "{rounded.afterdark-panel}"
     padding: "{spacing.panel}"
 ---
 
@@ -53,82 +52,30 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Darkroom Evidence Recorder"**
+One detector, three palettes. Hunt pairs the circular rolling-window scope with the readings and thresholds behind the current decision. Tune owns the room baseline, response estimate, detector settings, and appearance. Trials keeps the field protocol, signal audit, and limitations together.
 
-Ghost Hunter uses the visual discipline of a field evidence contact sheet without pretending to be a certified laboratory tool. The interface is dark by default when the system is dark because experiments are likely to run in dim rooms and hallways; the light theme becomes warm archive paper rather than a simple inversion.
+## Color and shape
 
-Expression stays inside Material 3 structure. The live radar is the one authored visual moment, while numbers, controls, errors, and protocols remain familiar Android components.
+| Theme | Canvas gradient | Scope gradient | Signal / detection |
+| --- | --- | --- | --- |
+| Glacier | Linear ice blue to powder lavender | Linear ocean blue to deep navy | Cyan / amber |
+| Ember | Linear rust to charcoal | Linear charcoal to copper | Peach / gold |
+| Afterdark | Radial violet into midnight plum | Radial amethyst spotlight | Lilac / rose |
 
-**Key Characteristics:**
-- One dominant live state field before settings or protocol detail.
-- Warm brass for primary action, teal for clear/live state, coral for detected presence.
-- Tonal layers instead of decorative shadows.
-- Tabular numerals for measurements and timestamps.
-- Literal evidence language even when labels carry the Ghost Hunter theme.
+Gradients carry the atmosphere on the canvas, scope, and decision-window estimate. Evidence and controls use solid tonal panels, so their contrast holds as readings change. Pills mark compact controls and navigation selection; circular swatches preview each scope gradient in Tune. Freshness and presence use text as well as color.
 
-## Colors
+## Type and icons
 
-### Primary
-- **Archive Brass** (`#D8BB78` dark / `#735B1E` light): primary actions, listening state, and active adjustment.
-
-### Secondary
-- **Spectral Teal** (`#74D0BD` dark / `#176B5D` light): connected signal, clear state, and RSSI history.
-
-### Tertiary
-- **Signal Coral** (`#FFB3A2` dark / `#9A4031` light): presence detection and marked intervals only.
-
-### Neutral
-- **Darkroom Ground** (`#17131D`): dark scaffold surface.
-- **Darkroom Panels** (`#201B25`, `#251F2A`, `#302A35`): increasing tonal emphasis.
-- **Archive Ground** (`#FFF8F2`): light scaffold surface.
-- **Archive Panels** (`#FAF0EA`, `#F4EAE4`, `#EEE4DE`): light tonal hierarchy.
-
-**The Evidence Color Rule.** Teal and coral communicate measured state, never decoration. Text always names the state so color is not the sole signal.
-
-## Typography
-
-Roboto follows the Android Material type scale. Headlines use a compact heavy treatment only for `LISTENING`, `AREA CLEAR`, and `PRESENCE DETECTED`; controls and explanatory copy stay in standard title, body, and label roles.
-
-- **Headline:** Material `headlineLarge`, weight 800, `-0.8px` tracking for the detector state.
-- **Title:** Material title roles, standard medium weight for sections and panels.
-- **Body:** Material body roles for instructions, recovery, and limitations.
-- **Label:** Material label roles; measurements add tabular figure features.
-
-**The Literal Label Rule.** Themed language may name sensitivity, but every value, action, unit, and error remains technically explicit.
+Google Sans Flex is bundled under the SIL Open Font License. The variable font's rounded axis softens headings and the dial readout; measurement values use tabular figures. Cupertino icons supply the navigation and action glyphs. Material controls provide keyboard focus, touch targets, and screen-reader semantics.
 
 ## Layout
 
-Compact widths use one continuous vertical work sequence: live field, evidence, capture actions, trace, tuning, audit, protocol, limitations. At `840dp` and above, the live field occupies the left side while evidence, actions, and history form a right work column. Content is capped at `1240dp`, with `16dp` compact and `32dp` expanded gutters.
+Below `940dp`, the three destinations share a labeled bottom bar and swipeable pages. Wider windows use a labeled rail. Hunt, Tune, and Trials split into two columns at `824dp` of available content width. Page gutters are `16dp`, rising to `32dp` at `700dp` of available width, with content capped at `1260dp`.
 
-## Elevation & Depth
+## Motion and data
 
-The system uses no custom shadows. Material tonal surfaces and a single semantic border around the live field establish hierarchy; overlays and snackbars retain standard Material elevation.
+The dial's segments represent the detector's rolling window, read clockwise to the newest sample at the lower right. Stronger RSSI plots farther from the center. A new reading leaves a short echo; a detection onset leaves an outer mark on the scope and a mark on the RSSI history. The scale stays fixed across themes.
 
-**The Tonal Depth Rule.** Raise importance by moving through surface-container roles, not by adding glow or ambient card shadows.
+Theme changes take `360ms`. Expanded navigation uses a `240ms` shared-axis transition; adjacent compact pages slide in `260ms`. Calibration and signal-audit progress ease toward the current elapsed time. Reduced motion keeps state, progress, and plotted marks visible without animated transitions. The scope labels stale readings and stops echoing until data resumes.
 
-## Shapes
-
-Interactive controls use `12dp` corners and substantial panels use `16dp`. Small live-status tags use `10dp`. Pills are not a general container language, and circles are reserved for the radar geometry and icon buttons.
-
-## Components
-
-- **Live field:** darkroom-lowest surface, one state-colored border, clipped radar geometry, state text and a literal explanation.
-- **Panels:** flat tonal containers with `20dp` internal padding and `16dp` corners.
-- **Buttons:** Material filled, tonal, and outlined variants; minimum `48dp` height and `12dp` corners.
-- **Sliders:** Material tracks with indicators shown during drag; labels always display the exact applied value.
-- **Errors:** inline error-container surface with retry, Android settings, and dismiss actions.
-- **Protocol rows:** standard expansion tiles and dropdown fields so repetitive recording remains predictable.
-
-## Do's and Don'ts
-
-### Do:
-- Do lead with detector state and the measurement behind it.
-- Do use standard Material controls and Android lifecycle behavior.
-- Do preserve both dark and light tonal systems.
-- Do keep units, pending evidence, and known limitations visible.
-
-### Don't:
-- Don't use horror ornament, fake paranormal claims, or unexplained glow.
-- Don't use coral for anything except presence or related warnings.
-- Don't hide field results, settings, or calibration context from exports.
-- Don't let backgrounded or interrupted runs appear continuous.
+The selected palette is saved locally. Browser builds label the simulated feed; Android uses the connected Wi-Fi network's RSSI.

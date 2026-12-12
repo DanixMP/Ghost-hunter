@@ -78,3 +78,5 @@ class RealSignalSource implements SignalSource {
     await _controller.close();
   }
 }
+
+SignalSource createSignalSource() => RealSignalSource();
