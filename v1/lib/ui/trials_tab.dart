@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -5,6 +6,7 @@ import '../app/app_controller.dart';
 import '../models/field_trial.dart';
 import 'widgets/app_panel.dart';
 import 'widgets/capture_progress.dart';
+import 'widgets/expansion_chevron.dart';
 import 'widgets/formatters.dart';
 import 'widgets/themed_action_button.dart';
 
@@ -111,7 +113,7 @@ class _SignalAuditSection extends StatelessWidget {
                           controller.isMonitoring && !controller.isSignalStale
                           ? controller.startAudit
                           : null,
-                      icon: Icons.timer_outlined,
+                      icon: CupertinoIcons.timer,
                       label: 'Run two-minute audit',
                       variant: ThemedActionVariant.secondary,
                     ),
@@ -267,6 +269,7 @@ class _ScenarioTile extends StatelessWidget {
           : null,
       tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 3),
       title: Text(scenario.title),
+      trailing: const ExpansionChevron(),
       subtitle: Wrap(
         alignment: WrapAlignment.spaceBetween,
         spacing: 8,
@@ -295,6 +298,7 @@ class _ScenarioTile extends StatelessWidget {
             key: ValueKey('$run-${outcomes[run].name}'),
             initialValue: outcomes[run],
             isExpanded: true,
+            icon: const Icon(CupertinoIcons.chevron_down, size: 16),
             decoration: InputDecoration(labelText: 'Run ${run + 1} result'),
             items: TrialOutcome.values
                 .map(

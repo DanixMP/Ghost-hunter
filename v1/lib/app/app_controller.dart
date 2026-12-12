@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../detector/calibration.dart';
 import '../detector/detector.dart';
 import '../logging/csv_logger.dart';
+import '../logging/log_store.dart' show exportLogs;
 import '../models/app_settings.dart';
 import '../models/field_trial.dart';
 import '../models/signal_audit.dart';
@@ -302,7 +302,8 @@ class AppController extends ChangeNotifier {
       }
       _auditLastRssi = sample.rssi;
     }
-    if (result.stateChanged &&
+    if (!kIsWeb &&
+        result.stateChanged &&
         result.state == PresenceState.present &&
         settings.alertsEnabled) {
       unawaited(_sendPresenceAlert());
@@ -354,17 +355,10 @@ class AppController extends ChangeNotifier {
         return 'Start logging before exporting a CSV.';
       }
       final trialsFile = await _logger.writeFieldTrials(fieldTrials);
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [file.toXFile(), trialsFile.toXFile()],
-          subject: 'Ghost Hunter experiment export',
-          text:
-              'RSSI samples, detector states, session settings, and field-trial outcomes exported by Ghost Hunter.',
-        ),
-      );
+      await exportLogs(file, trialsFile);
       return null;
     } catch (error) {
-      return 'The CSV could not be shared: $error';
+      return 'The CSV files could not be exported: $error';
     } finally {
       isLogOperationBusy = false;
       _notify();
@@ -510,7 +504,8 @@ class AppController extends ChangeNotifier {
     }
     settings = settings.copyWith(visualTheme: value);
     _visualThemeNotifier.value = value;
-    _saveSettingsAndSyncDetector();
+    _persist(_preferences.saveSettings(settings), 'Interface theme');
+    _notify();
   }
 
   void setTrialOutcome(String scenarioId, int runIndex, TrialOutcome outcome) {

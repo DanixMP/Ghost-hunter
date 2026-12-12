@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -10,6 +11,7 @@ import '../models/app_settings.dart';
 import 'live_radar.dart';
 import 'signal_trace.dart';
 import 'widgets/app_panel.dart';
+import 'widgets/expansion_chevron.dart';
 import 'widgets/formatters.dart';
 import 'widgets/themed_action_button.dart';
 
@@ -118,98 +120,111 @@ class _SignalPlate extends StatelessWidget {
     final state = _DetectorState(result: result, fresh: fresh);
     final border = palette.scopeMuted.withValues(alpha: 0.26);
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: palette.scopeSurface,
-        borderRadius: BorderRadius.circular(palette.panelRadius),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Signal scope',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: palette.scopeInk,
-                    ),
+    return AppPanel.scope(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Signal scope',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: palette.scopeInk,
                   ),
                 ),
-                const SizedBox(width: 10),
-                Icon(
-                  fresh ? Icons.circle : Icons.pause_circle_outline,
-                  color: fresh ? palette.scopeSignal : palette.scopeMuted,
-                  size: fresh ? 8 : 16,
+              ),
+              const SizedBox(width: 10),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: palette.scopeInk.withValues(alpha: 0.09),
+                  borderRadius: BorderRadius.circular(20),
                 ),
-                const SizedBox(width: 7),
-                Text(
-                  fresh
-                      ? 'Receiving'
-                      : result == null
-                      ? 'Waiting'
-                      : 'Stale',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: palette.scopeMuted,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 5,
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Divider(color: border, height: 1),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final textScale = MediaQuery.textScalerOf(context);
-                if (constraints.maxWidth >= 460 && textScale.scale(40) <= 54) {
-                  return Row(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Expanded(flex: 5, child: state),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        flex: 6,
-                        child: SizedBox(height: 268, child: scope),
+                      Icon(
+                        fresh
+                            ? CupertinoIcons.circle_fill
+                            : CupertinoIcons.pause_circle,
+                        color: fresh ? palette.scopeSignal : palette.scopeMuted,
+                        size: fresh ? 7 : 14,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        fresh
+                            ? 'Receiving'
+                            : result == null
+                            ? 'Waiting'
+                            : 'Stale',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: palette.scopeInk,
+                        ),
                       ),
                     ],
-                  );
-                }
-                return Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      state,
-                      SizedBox(height: 196, child: scope),
-                    ],
                   ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Divider(color: border, height: 1),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final textScale = MediaQuery.textScalerOf(context);
+              if (constraints.maxWidth >= 460 && textScale.scale(40) <= 54) {
+                return Row(
+                  children: [
+                    Expanded(flex: 5, child: state),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      flex: 6,
+                      child: SizedBox(height: 268, child: scope),
+                    ),
+                  ],
                 );
-              },
-            ),
-            Divider(color: border, height: 1),
-            const SizedBox(height: 10),
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              spacing: 12,
-              runSpacing: 4,
-              children: [
-                Text(
-                  'Rolling window · oldest to newest',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: palette.scopeMuted,
-                  ),
+              }
+              return Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    state,
+                    SizedBox(height: 206, child: scope),
+                  ],
                 ),
-                Text(
-                  '$count / $windowSize samples',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: palette.scopeInk,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
+              );
+            },
+          ),
+          Divider(color: border, height: 1),
+          const SizedBox(height: 10),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 12,
+            runSpacing: 4,
+            children: [
+              Text(
+                'Rolling window · oldest to newest',
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: palette.scopeMuted,
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
+              Text(
+                '$count / $windowSize samples',
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: palette.scopeInk,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -404,7 +419,7 @@ class _EvidencePanel extends StatelessWidget {
                           key: const ValueKey('recording'),
                           padding: const EdgeInsets.only(right: 7),
                           child: Icon(
-                            Icons.fiber_manual_record,
+                            CupertinoIcons.circle_fill,
                             color: scheme.tertiary,
                             size: 14,
                           ),
@@ -424,7 +439,7 @@ class _EvidencePanel extends StatelessWidget {
           Text(
             logging
                 ? 'Stop logging before exporting this capture.'
-                : 'Save readings and detector states as a CSV.',
+                : 'Export readings and field-trial outcomes as CSV files.',
             style: muted,
           ),
           const SizedBox(height: 10),
@@ -435,8 +450,8 @@ class _EvidencePanel extends StatelessWidget {
               ThemedActionButton(
                 onPressed: busy ? null : controller.toggleLogging,
                 icon: logging
-                    ? Icons.stop_circle_outlined
-                    : Icons.fiber_manual_record,
+                    ? CupertinoIcons.stop_circle
+                    : CupertinoIcons.circle_fill,
                 label: logging ? 'Stop logging' : 'Start logging',
               ),
               ThemedActionButton(
@@ -451,7 +466,7 @@ class _EvidencePanel extends StatelessWidget {
                           );
                         }
                       },
-                icon: Icons.file_download_outlined,
+                icon: CupertinoIcons.arrow_down_to_line,
                 label: 'Export CSV',
                 variant: ThemedActionVariant.secondary,
               ),
@@ -461,7 +476,7 @@ class _EvidencePanel extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: ThemedActionButton(
               onPressed: onOpenTune,
-              icon: Icons.tune,
+              icon: CupertinoIcons.slider_horizontal_3,
               label: controller.calibration == null
                   ? 'Calibrate'
                   : 'Tune detector',
@@ -542,7 +557,7 @@ class _History extends StatelessWidget {
                     WidgetSpan(
                       alignment: PlaceholderAlignment.middle,
                       child: Icon(
-                        Icons.circle,
+                        CupertinoIcons.circle_fill,
                         size: 8,
                         color: scheme.tertiary,
                       ),
@@ -591,13 +606,14 @@ class _DecisionGuide extends StatelessWidget {
         expansionAnimationStyle: MediaQuery.disableAnimationsOf(context)
             ? AnimationStyle.noAnimation
             : null,
-        leading: const Icon(Icons.info_outline),
+        leading: const Icon(CupertinoIcons.info_circle),
         title: const Text('How this decision was made'),
+        trailing: const ExpansionChevron(),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
         children: [
           Text(
-            'Read the scope clockwise. Each step is one reading; stronger signals plot farther from the center. The dot on the right marks the latest reading.',
+            'Read the scope clockwise. Each segment is one reading; stronger signals plot farther from the center. The dot at the lower right marks the latest reading.',
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: 8),

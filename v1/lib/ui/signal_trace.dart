@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import '../detector/detector.dart';
 import 'widgets/formatters.dart';
 
+const _plotInset = 4.0;
+
 class SignalTrace extends StatelessWidget {
   const SignalTrace({
     super.key,
@@ -51,26 +53,27 @@ class SignalTrace extends StatelessWidget {
           'Latest ${results.last.sample.rssi} dBm.',
       image: true,
       excludeSemantics: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              SizedBox(
-                height: 142,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text('$top', style: labels),
-                    Text('${(top + bottom) ~/ 2}', style: labels),
-                    Text('$bottom', style: labels),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: RepaintBoundary(
+          SizedBox(
+            height: 142,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text('$top', style: labels),
+                Text('${(top + bottom) ~/ 2}', style: labels),
+                Text('$bottom', style: labels),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                RepaintBoundary(
                   child: CustomPaint(
                     painter: _SignalTracePainter(
                       results: visible,
@@ -87,17 +90,27 @@ class SignalTrace extends StatelessWidget {
                     child: const SizedBox(height: 142, width: double.infinity),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Row(
-            children: [
-              if (start != end)
-                Flexible(child: Text(formatClock(start), style: labels)),
-              const Spacer(),
-              Flexible(child: Text(formatClock(end), style: labels)),
-            ],
+                const SizedBox(height: 6),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: _plotInset),
+                  child: Row(
+                    children: [
+                      if (start != end)
+                        Expanded(
+                          child: Text(formatClock(start), style: labels),
+                        ),
+                      Expanded(
+                        child: Text(
+                          formatClock(end),
+                          style: labels,
+                          textAlign: TextAlign.end,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -126,7 +139,12 @@ class _SignalTracePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final plot = Rect.fromLTRB(4, 8, size.width - 4, size.height - 8);
+    final plot = Rect.fromLTRB(
+      _plotInset,
+      8,
+      size.width - _plotInset,
+      size.height - 8,
+    );
     final rules = Paint()..color = grid;
     for (var row = 0; row <= 2; row++) {
       final y = plot.top + plot.height * row / 2;

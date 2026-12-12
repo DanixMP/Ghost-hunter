@@ -2,12 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../models/app_settings.dart';
 import '../signal/default_signal_source.dart';
-import '../style.dart';
 import '../ui/debug_screen.dart';
 import 'app_controller.dart';
 import 'app_theme.dart';
-import '../models/app_settings.dart';
 
 class GhostHunterApp extends StatefulWidget {
   const GhostHunterApp({super.key, this.controller});
@@ -52,27 +51,15 @@ class _GhostHunterAppState extends State<GhostHunterApp> {
     return ValueListenableBuilder<GhostHunterVisualTheme>(
       valueListenable: _controller.visualThemeListenable,
       builder: (context, visualTheme, _) {
-        final disableAnimations = WidgetsBinding
-            .instance
-            .platformDispatcher
-            .accessibilityFeatures
-            .disableAnimations;
-        return Style(
-          brightness: visualTheme == GhostHunterVisualTheme.cinematic
-              ? Brightness.dark
-              : Brightness.light,
-          child: MaterialApp(
-            title: 'Ghost Hunter',
-            debugShowCheckedModeBanner: false,
-            themeMode: themeModeFor(visualTheme),
-            theme: buildGhostTheme(visualTheme, Brightness.light),
-            darkTheme: buildGhostTheme(visualTheme, Brightness.dark),
-            themeAnimationDuration: disableAnimations
-                ? Duration.zero
-                : const Duration(milliseconds: 420),
-            themeAnimationCurve: Curves.easeOutCubic,
-            home: DebugScreen(controller: _controller),
-          ),
+        return MaterialApp(
+          title: 'Ghost Hunter',
+          debugShowCheckedModeBanner: false,
+          theme: buildGhostTheme(visualTheme),
+          themeAnimationDuration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 360),
+          themeAnimationCurve: Curves.easeOutCubic,
+          home: DebugScreen(controller: _controller),
         );
       },
     );

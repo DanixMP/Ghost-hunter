@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:animations/animations.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../app/app_controller.dart';
+import '../app/app_theme.dart';
 import 'hunt_tab.dart';
 import 'trials_tab.dart';
 import 'tune_tab.dart';
@@ -12,12 +14,20 @@ import 'widgets/signal_error_banner.dart';
 
 const _railBreakpoint = 940.0;
 const _destinations = [
-  (label: 'Hunt', icon: Icons.radar, selectedIcon: Icons.radar),
-  (label: 'Tune', icon: Icons.tune_outlined, selectedIcon: Icons.tune),
+  (
+    label: 'Hunt',
+    icon: CupertinoIcons.scope,
+    selectedIcon: CupertinoIcons.scope,
+  ),
+  (
+    label: 'Tune',
+    icon: CupertinoIcons.slider_horizontal_3,
+    selectedIcon: CupertinoIcons.slider_horizontal_3,
+  ),
   (
     label: 'Trials',
-    icon: Icons.fact_check_outlined,
-    selectedIcon: Icons.fact_check,
+    icon: CupertinoIcons.doc_text,
+    selectedIcon: CupertinoIcons.doc_text_fill,
   ),
 ];
 
@@ -45,6 +55,7 @@ class _DebugScreenState extends State<DebugScreen> {
   @override
   Widget build(BuildContext context) {
     final controller = widget.controller;
+    final tokens = Theme.of(context).extension<GhostThemeTokens>()!;
     final width = MediaQuery.sizeOf(context).width;
     final expanded = width >= _railBreakpoint;
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
@@ -90,106 +101,108 @@ class _DebugScreenState extends State<DebugScreen> {
                       child: Tooltip(
                         message: 'CSV logging active',
                         child: Icon(
-                          Icons.fiber_manual_record,
+                          CupertinoIcons.circle_fill,
                           size: 12,
                           color: Theme.of(context).colorScheme.tertiary,
                         ),
                       ),
                     ),
-                  IconButton(
-                    tooltip: controller.settings.alertsEnabled
-                        ? 'Disable presence alerts'
-                        : 'Enable presence alerts',
-                    onPressed: () => controller.setAlertsEnabled(
-                      !controller.settings.alertsEnabled,
+                  if (!kIsWeb)
+                    IconButton(
+                      tooltip: controller.settings.alertsEnabled
+                          ? 'Disable presence alerts'
+                          : 'Enable presence alerts',
+                      onPressed: () => controller.setAlertsEnabled(
+                        !controller.settings.alertsEnabled,
+                      ),
+                      icon: Icon(
+                        controller.settings.alertsEnabled
+                            ? CupertinoIcons.bell
+                            : CupertinoIcons.bell_slash,
+                      ),
                     ),
-                    icon: Icon(
-                      controller.settings.alertsEnabled
-                          ? Icons.notifications_active_outlined
-                          : Icons.notifications_off_outlined,
-                    ),
-                  ),
                 ],
               ),
             ),
             const SizedBox(width: 8),
           ],
         ),
-        body: SafeArea(
-          top: false,
-          child: LayoutBuilder(
-            builder: (context, constraints) => Column(
-              children: [
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxHeight: constraints.maxHeight * 0.42,
+        body: DecoratedBox(
+          decoration: BoxDecoration(gradient: tokens.canvasGradient),
+          child: SafeArea(
+            top: false,
+            child: LayoutBuilder(
+              builder: (context, constraints) => Column(
+                children: [
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: constraints.maxHeight * 0.42,
+                    ),
+                    child: SingleChildScrollView(
+                      primary: false,
+                      child: _CaptureNotice(controller: controller),
+                    ),
                   ),
-                  child: SingleChildScrollView(
-                    primary: false,
-                    child: _CaptureNotice(controller: controller),
-                  ),
-                ),
-                Expanded(
-                  child: expanded
-                      ? Row(
-                          children: [
-                            NavigationRail(
-                              extended: true,
-                              minExtendedWidth: 156,
-                              selectedIndex: _selected,
-                              onDestinationSelected: _select,
-                              leading: const SizedBox(height: 12),
-                              destinations: [
-                                for (final destination in _destinations)
-                                  NavigationRailDestination(
-                                    icon: Icon(destination.icon),
-                                    selectedIcon: Icon(
-                                      destination.selectedIcon,
-                                    ),
-                                    label: Text(destination.label),
-                                  ),
-                              ],
-                            ),
-                            const VerticalDivider(width: 1),
-                            Expanded(
-                              child: reduceMotion
-                                  ? KeyedSubtree(
-                                      key: ValueKey(_selected),
-                                      child: pages[_selected],
-                                    )
-                                  : PageTransitionSwitcher(
-                                      duration: const Duration(
-                                        milliseconds: 240,
+                  Expanded(
+                    child: expanded
+                        ? Row(
+                            children: [
+                              NavigationRail(
+                                extended: true,
+                                minExtendedWidth: 156,
+                                selectedIndex: _selected,
+                                onDestinationSelected: _select,
+                                leading: const SizedBox(height: 12),
+                                destinations: [
+                                  for (final destination in _destinations)
+                                    NavigationRailDestination(
+                                      icon: Icon(destination.icon),
+                                      selectedIcon: Icon(
+                                        destination.selectedIcon,
                                       ),
-                                      reverse: _selected < _previous,
-                                      transitionBuilder:
-                                          (child, primary, secondary) =>
-                                              SharedAxisTransition(
-                                                animation: primary,
-                                                secondaryAnimation: secondary,
-                                                transitionType:
-                                                    SharedAxisTransitionType
-                                                        .horizontal,
-                                                fillColor: Theme.of(
-                                                  context,
-                                                ).scaffoldBackgroundColor,
-                                                child: child,
-                                              ),
-                                      child: KeyedSubtree(
+                                      label: Text(destination.label),
+                                    ),
+                                ],
+                              ),
+                              const VerticalDivider(width: 1),
+                              Expanded(
+                                child: reduceMotion
+                                    ? KeyedSubtree(
                                         key: ValueKey(_selected),
                                         child: pages[_selected],
+                                      )
+                                    : PageTransitionSwitcher(
+                                        duration: const Duration(
+                                          milliseconds: 240,
+                                        ),
+                                        reverse: _selected < _previous,
+                                        transitionBuilder:
+                                            (child, primary, secondary) =>
+                                                SharedAxisTransition(
+                                                  animation: primary,
+                                                  secondaryAnimation: secondary,
+                                                  transitionType:
+                                                      SharedAxisTransitionType
+                                                          .horizontal,
+                                                  fillColor: Colors.transparent,
+                                                  child: child,
+                                                ),
+                                        child: KeyedSubtree(
+                                          key: ValueKey(_selected),
+                                          child: pages[_selected],
+                                        ),
                                       ),
-                                    ),
-                            ),
-                          ],
-                        )
-                      : _CompactPages(
-                          selected: _selected,
-                          onChanged: _select,
-                          pages: pages,
-                        ),
-                ),
-              ],
+                              ),
+                            ],
+                          )
+                        : _CompactPages(
+                            selected: _selected,
+                            onChanged: _select,
+                            pages: pages,
+                          ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -314,17 +327,22 @@ class _Wordmark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
+    final tokens = theme.extension<GhostThemeTokens>()!;
     return Row(
       children: [
         DecoratedBox(
           decoration: BoxDecoration(
-            color: scheme.primary,
-            borderRadius: BorderRadius.circular(9),
+            color: tokens.scopeSurface,
+            gradient: tokens.scopeGradient,
+            shape: BoxShape.circle,
           ),
           child: SizedBox.square(
             dimension: 34,
-            child: Icon(Icons.sensors, color: scheme.onPrimary, size: 22),
+            child: Icon(
+              CupertinoIcons.dot_radiowaves_left_right,
+              color: tokens.scopeInk,
+              size: 20,
+            ),
           ),
         ),
         const SizedBox(width: 10),
@@ -355,7 +373,7 @@ class _DemoLabel extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: scheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(18),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),

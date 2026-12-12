@@ -17,9 +17,6 @@ class NativeLogDocument implements LogDocument {
   @override
   Future<bool> exists() => file.exists();
 
-  @override
-  XFile toXFile() => XFile(path);
-
   void openWithHeader(String header) {
     final sink = file.openWrite();
     sink.writeln(header);
@@ -94,4 +91,15 @@ Future<LogDocument> writeLog(String fileName, String contents) async {
   await sink.flush();
   await sink.close();
   return NativeLogDocument(file);
+}
+
+Future<void> exportLogs(LogDocument samples, LogDocument trials) async {
+  await SharePlus.instance.share(
+    ShareParams(
+      files: [XFile(samples.path), XFile(trials.path)],
+      subject: 'Ghost Hunter experiment export',
+      text:
+          'RSSI samples, detector states, session settings, and field-trial outcomes exported by Ghost Hunter.',
+    ),
+  );
 }

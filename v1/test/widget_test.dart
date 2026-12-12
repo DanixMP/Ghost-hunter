@@ -2,14 +2,13 @@ import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ghost_hunter/app/app_controller.dart';
+import 'package:ghost_hunter/app/app_theme.dart';
 import 'package:ghost_hunter/app/ghost_hunter_app.dart';
-import 'package:ghost_hunter/card_box.dart';
 import 'package:ghost_hunter/logging/csv_logger.dart';
 import 'package:ghost_hunter/models/app_settings.dart';
 import 'package:ghost_hunter/persistence/app_preferences.dart';
 import 'package:ghost_hunter/signal/fake_signal_source.dart';
 import 'package:ghost_hunter/ui/live_radar.dart';
-import 'package:neubrutalism_ui/neubrutalism_ui.dart';
 
 void main() {
   testWidgets('shows live evidence from an injected signal source', (
@@ -45,21 +44,35 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.text('Interface theme'), findsOneWidget);
-    expect(find.text('Educational'), findsOneWidget);
+    expect(find.text('Glacier'), findsOneWidget);
+    final chooser = find.text('Interface theme');
+    ThemeData activeTheme() => Theme.of(tester.element(chooser));
+    final glacier = activeTheme();
+    expect(glacier.brightness, Brightness.light);
+    expect(glacier.textTheme.bodyMedium?.fontFamily, 'Google Sans Flex');
 
-    await tester.ensureVisible(find.text('Paranormal Field Tool'));
-    await tester.tap(find.text('Paranormal Field Tool'));
+    await tester.ensureVisible(find.text('Ember'));
+    await tester.pump();
+    await tester.tap(find.text('Ember'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(controller.settings.visualTheme, GhostHunterVisualTheme.fieldTool);
-    expect(find.byType(NeuContainer), findsWidgets);
+    final ember = activeTheme();
+    expect(ember.brightness, Brightness.dark);
+    expect(ember.colorScheme.primary, isNot(glacier.colorScheme.primary));
 
-    await tester.ensureVisible(find.text('Cinematic Ghost Hunt'));
-    await tester.tap(find.text('Cinematic Ghost Hunt'));
+    await tester.ensureVisible(find.text('Afterdark'));
+    await tester.pump();
+    await tester.tap(find.text('Afterdark'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 450));
     expect(controller.settings.visualTheme, GhostHunterVisualTheme.cinematic);
-    expect(find.byType(CardBox), findsWidgets);
+    final afterdark = activeTheme();
+    expect(afterdark.colorScheme.primary, isNot(ember.colorScheme.primary));
+    expect(
+      afterdark.extension<GhostThemeTokens>()?.scopeGradient,
+      isA<RadialGradient>(),
+    );
 
     await tester.drag(find.byType(PageView), const Offset(-600, 0));
     await tester.pump(const Duration(milliseconds: 600));

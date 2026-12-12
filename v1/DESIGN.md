@@ -1,54 +1,50 @@
 ---
 name: Ghost Hunter
-description: One auditable WiFi detector presented through educational, field, and cinematic visual worlds.
+description: A circular Wi-Fi signal scope with three selectable gradient palettes.
 colors:
-  educational-blue: "#2458A6"
-  educational-teal: "#006B63"
-  educational-ground: "#F5F8F7"
-  field-amber: "#E4BA65"
-  field-green: "#9CC69C"
-  field-ground: "#101511"
-  cinematic-silver: "#D4C7F1"
-  cinematic-violet: "#4E3C76"
-  cinematic-signal: "#FFB2B8"
-  cinematic-ground: "#100E18"
+  glacier-primary: "#16567F"
+  glacier-panel: "#F8FCFF"
+  glacier-signal: "#8AF1F6"
+  glacier-presence: "#FFD486"
+  ember-primary: "#FFAD89"
+  ember-panel: "#301E22"
+  ember-signal: "#FFB89C"
+  ember-presence: "#FFE393"
+  afterdark-primary: "#CEBCFF"
+  afterdark-panel: "#261C3D"
+  afterdark-signal: "#D6C9FF"
+  afterdark-presence: "#FFB4D9"
 typography:
-  educational:
-    fontFamily: "Roboto, sans-serif"
+  display:
+    fontFamily: "Google Sans Flex"
+    fontWeight: 730
+  body:
+    fontFamily: "Google Sans Flex"
     fontWeight: 400
-  field:
-    fontFamily: "sans-serif-condensed, Roboto, sans-serif"
-    fontWeight: 500
-  cinematic-display:
-    fontFamily: "serif"
-    fontWeight: 700
-  controls:
-    fontFamily: "Roboto, sans-serif"
-    fontWeight: 500
 rounded:
-  field-panel: "8px"
-  educational-panel: "18px"
-  cinematic-panel: "22px"
+  glacier-panel: "20px"
+  ember-panel: "18px"
+  afterdark-panel: "24px"
+  pill: "999px"
 spacing:
   compact-gutter: "16px"
-  panel: "20px"
-  section: "20px"
   expanded-gutter: "32px"
+  panel: "20px"
 components:
-  educational-panel:
-    backgroundColor: "#EDF2F1"
-    textColor: "#171D1C"
-    rounded: "{rounded.educational-panel}"
+  glacier-panel:
+    backgroundColor: "{colors.glacier-panel}"
+    textColor: "#14324A"
+    rounded: "{rounded.glacier-panel}"
     padding: "{spacing.panel}"
-  field-panel:
-    backgroundColor: "#171D18"
-    textColor: "#E2E7DC"
-    rounded: "{rounded.field-panel}"
+  ember-panel:
+    backgroundColor: "{colors.ember-panel}"
+    textColor: "#FFF2E9"
+    rounded: "{rounded.ember-panel}"
     padding: "{spacing.panel}"
-  cinematic-panel:
-    backgroundColor: "#191621"
-    textColor: "#E9E0EE"
-    rounded: "{rounded.cinematic-panel}"
+  afterdark-panel:
+    backgroundColor: "{colors.afterdark-panel}"
+    textColor: "#F4ECFF"
+    rounded: "{rounded.afterdark-panel}"
     padding: "{spacing.panel}"
 ---
 
@@ -56,83 +52,30 @@ components:
 
 ## Overview
 
-**Creative North Star: "One Signal, Three Lenses"**
+One detector, three palettes. Hunt pairs the circular rolling-window scope with the readings and thresholds behind the current decision. Tune owns the room baseline, response estimate, detector settings, and appearance. Trials keeps the field protocol, signal audit, and limitations together.
 
-Ghost Hunter is one auditable detector with three selectable visual worlds. Educational uses Moon Design because the product's primary purpose is to demonstrate how RSSI variance becomes a presence decision. Paranormal Field Tool uses Neubrutalism UI for physical, assertive field controls. Cinematic Ghost Hunt uses locally generated Orient UI components. The kits change atmosphere and density without changing measurements or detector behavior.
+## Color and shape
 
-Crystal Navigation owns compact Hunt, Tune, and Trials navigation, synchronized to horizontal PageView swipes. Expanded widths use a labeled Material rail and Animations shared-axis transitions. The radar is the singular expressive object and changes geometry by theme, but it pauses and labels itself when readings become stale.
+| Theme | Canvas gradient | Scope gradient | Signal / detection |
+| --- | --- | --- | --- |
+| Glacier | Linear ice blue to powder lavender | Linear ocean blue to deep navy | Cyan / amber |
+| Ember | Linear rust to charcoal | Linear charcoal to copper | Peach / gold |
+| Afterdark | Radial violet into midnight plum | Radial amethyst spotlight | Lilac / rose |
 
-**Key Characteristics:**
-- Hunt leads with state, radar, signal freshness, and decision timing.
-- Tune separates calibration and detector tradeoffs from active hunting.
-- Trials keeps repeated experiments and limitations together.
-- Theme changes are persistent and presentation-only.
-- Semantic labels accompany every color and motion state.
+Gradients carry the atmosphere on the canvas, scope, and decision-window estimate. Evidence and controls use solid tonal panels, so their contrast holds as readings change. Pills mark compact controls and navigation selection; circular swatches preview each scope gradient in Tune. Freshness and presence use text as well as color.
 
-## Colors
+## Type and icons
 
-### Educational
-- **Teaching Blue** (`#2458A6`): primary actions and the listening state.
-- **Evidence Teal** (`#006B63`): fresh signal, clear state, and history.
-- **Lab Air** (`#F5F8F7`): clear light-capable ground with cool tonal panels.
-
-### Paranormal Field Tool
-- **Instrument Amber** (`#E4BA65`): primary controls and acquisition state.
-- **Field Green** (`#9CC69C`): live signal and clear state.
-- **Equipment Black-Green** (`#101511`): dark-first ground with squared tonal layers.
-
-### Cinematic Ghost Hunt
-- **Spectral Silver** (`#D4C7F1`): primary actions and illuminated type.
-- **Deep Violet** (`#4E3C76`): selected surfaces and atmosphere.
-- **Signal Red** (`#FFB2B8`): detected presence only.
-- **Theater Dark** (`#100E18`): dark-first scene ground.
-
-**The Evidence Color Rule.** Presence, freshness, errors, and selection use semantic color roles consistently. Theme palettes may change hue, never meaning.
-
-## Typography
-
-- **Educational:** Roboto with strong title weights and ordinary sentence case for explanations.
-- **Field Tool:** Android condensed sans for dense labels and assertive state text.
-- **Cinematic:** System serif only for radar state and major titles; controls remain familiar sans.
-- **Measurements:** tabular figures for RSSI, variance, thresholds, rates, and timestamps.
-
-**The Control Voice Rule.** Every action and technical value uses literal language regardless of theme.
+Google Sans Flex is bundled under the SIL Open Font License. The variable font's rounded axis softens headings and the dial readout; measurement values use tabular figures. Cupertino icons supply the navigation and action glyphs. Material controls provide keyboard focus, touch targets, and screen-reader semantics.
 
 ## Layout
 
-Three persistent destinations define the app: Hunt, Tune, and Trials. Each destination owns one continuous scroll position. Content uses `16dp` compact and `32dp` expanded gutters with a maximum working width appropriate to the task. The app switches to navigation rail at `960dp`, Tune pairs calibration and response at `1000dp`, and Hunt becomes a radar/evidence split at `1100dp`.
+Below `940dp`, the three destinations share a labeled bottom bar and swipeable pages. Wider windows use a labeled rail. Hunt, Tune, and Trials split into two columns at `824dp` of available content width. Page gutters are `16dp`, rising to `32dp` at `700dp` of available width, with content capped at `1260dp`.
 
-## Elevation & Depth
+## Motion and data
 
-Tonal surfaces provide hierarchy without custom shadows. Educational uses borders and teaching-color fields, Field Tool uses tighter corners and darker tonal steps, and Cinematic uses broader corners and larger quiet regions. Standard Material overlays retain platform elevation.
+The dial's segments represent the detector's rolling window, read clockwise to the newest sample at the lower right. Stronger RSSI plots farther from the center. A new reading leaves a short echo; a detection onset leaves an outer mark on the scope and a mark on the RSSI history. The scale stays fixed across themes.
 
-**The Flat Instrument Rule.** No theme earns decorative glass, glow cards, or arbitrary shadows. The moving radar owns atmosphere.
+Theme changes take `360ms`. Expanded navigation uses a `240ms` shared-axis transition; adjacent compact pages slide in `260ms`. Calibration and signal-audit progress ease toward the current elapsed time. Reduced motion keeps state, progress, and plotted marks visible without animated transitions. The scope labels stale readings and stops echoing until data resumes.
 
-## Shapes
-
-Educational panels use `18dp` corners, Field Tool uses `8dp`, and Cinematic uses `22dp`. Controls derive from the active panel radius while preserving 48dp touch targets. Circles belong to radar geometry, state markers, and standard icon controls.
-
-## Components
-
-- **Navigation:** Crystal Navigation below `960dp` with labels, blur, and synchronized swipes; Material navigation rail above it; system Back returns non-Hunt tabs to Hunt.
-- **Actions:** Moon buttons in Educational, animated Neubrutalism buttons in Field Tool, and generated Orient buttons in Cinematic.
-- **Panels:** neutral educational surfaces, Neubrutalism hard-border/offset field panels, and generated Orient CardBox cinematic surfaces.
-- **Radar:** theme-specific rings and marks, state-colored sweep, explicit stale state, and reduced-motion support.
-- **Decision explanation:** Educational-only three-step annotation for reading, variance, and rolling-window timing.
-- **Theme selector:** three visible previews with persistent selection and descriptions.
-- **Panels:** reusable tonal containers whose radius follows the selected theme.
-- **Trials:** expansion tiles and standard dropdowns for predictable repeated recording.
-
-## Do's and Don'ts
-
-### Do:
-- Do keep the same information architecture and evidence across themes.
-- Do show freshness and estimated window duration near live decisions.
-- Do suspend hidden radar animation and stale signal sweeps.
-- Do use Educational as the safe, explanatory default.
-
-### Don't:
-- Don't let a theme change detector settings or logged values.
-- Don't use cinematic atmosphere to obscure measurements or errors.
-- Don't duplicate calibration and experiment workflows across tabs.
-- Don't treat a fast radar animation as proof of fresh WiFi data.
+The selected palette is saved locally. Browser builds label the simulated feed; Android uses the connected Wi-Fi network's RSSI.

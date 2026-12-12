@@ -1,3 +1,5 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../app/app_controller.dart';
@@ -51,9 +53,9 @@ class TuneTab extends StatelessWidget {
                       flex: 4,
                       child: Column(
                         children: [
-                          response,
-                          const SizedBox(height: 20),
                           appearance,
+                          const SizedBox(height: 20),
+                          response,
                         ],
                       ),
                     ),
@@ -65,11 +67,11 @@ class TuneTab extends StatelessWidget {
                 children: [
                   calibration,
                   const SizedBox(height: 16),
+                  appearance,
+                  const SizedBox(height: 16),
                   response,
                   const SizedBox(height: 16),
                   tuning,
-                  const SizedBox(height: 16),
-                  appearance,
                 ],
               );
             },
@@ -95,7 +97,7 @@ class _ThemeChooser extends StatelessWidget {
           Text('Interface theme', style: theme.textTheme.titleLarge),
           const SizedBox(height: 6),
           Text(
-            'Choose a look for all three tabs.',
+            'Choose a palette for all three tabs.',
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -131,8 +133,8 @@ class _ThemeChoice extends StatelessWidget {
   Widget build(BuildContext context) {
     final activeTheme = Theme.of(context);
     final scheme = activeTheme.colorScheme;
-    final preview = scopeThemeFor(theme);
-    final radius = BorderRadius.circular(8);
+    final preview = themeTokensFor(theme);
+    final radius = BorderRadius.circular(16);
     return MergeSemantics(
       child: Semantics(
         checked: selected,
@@ -156,25 +158,22 @@ class _ThemeChoice extends StatelessWidget {
                 DecoratedBox(
                   decoration: BoxDecoration(
                     color: preview.scopeSurface,
-                    borderRadius: BorderRadius.circular(5),
+                    gradient: preview.scopeGradient,
+                    shape: BoxShape.circle,
                   ),
-                  child: SizedBox(
-                    width: 43,
-                    height: 37,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Icon(Icons.radar, size: 24, color: preview.scopeSignal),
-                        Positioned(
-                          right: 9,
-                          bottom: 8,
-                          child: Icon(
-                            Icons.circle,
-                            size: 5,
-                            color: preview.scopePresence,
-                          ),
-                        ),
-                      ],
+                  child: SizedBox.square(
+                    dimension: 42,
+                    child: Icon(
+                      switch (theme) {
+                        GhostHunterVisualTheme.educational =>
+                          CupertinoIcons.drop_fill,
+                        GhostHunterVisualTheme.fieldTool =>
+                          CupertinoIcons.flame_fill,
+                        GhostHunterVisualTheme.cinematic =>
+                          CupertinoIcons.moon_stars_fill,
+                      },
+                      size: 18,
+                      color: preview.scopeSignal,
                     ),
                   ),
                 ),
@@ -199,8 +198,8 @@ class _ThemeChoice extends StatelessWidget {
                 const SizedBox(width: 8),
                 Icon(
                   selected
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_unchecked,
+                      ? CupertinoIcons.checkmark_circle_fill
+                      : CupertinoIcons.circle,
                   size: 18,
                   color: selected ? scheme.primary : scheme.outline,
                 ),
@@ -266,7 +265,7 @@ class _CalibrationPanel extends StatelessWidget {
                           controller.isMonitoring && !controller.isSignalStale
                           ? controller.startCalibration
                           : null,
-                      icon: Icons.play_arrow,
+                      icon: CupertinoIcons.play_fill,
                       label: calibration == null
                           ? 'Calibrate empty room'
                           : 'Calibrate again',
@@ -291,9 +290,7 @@ class _ResponseSummary extends StatelessWidget {
     final live = controller.isMonitoring && !controller.isSignalStale;
     final span = live ? controller.estimatedWindowSpan : null;
     final interval = live ? controller.sampleInterval : null;
-    return AppPanel(
-      color: scope.scopeSurface,
-      borderColor: scope.scopeSurface,
+    return AppPanel.scope(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -386,14 +383,16 @@ class _DetectorTuning extends StatelessWidget {
             divisions: 20,
             onChanged: controller.setHoldSeconds,
           ),
-          const Divider(height: 24),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Sound and vibration alerts'),
-            subtitle: const Text('Alert once when presence is detected.'),
-            value: controller.settings.alertsEnabled,
-            onChanged: controller.setAlertsEnabled,
-          ),
+          if (!kIsWeb) ...[
+            const Divider(height: 24),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Sound and vibration alerts'),
+              subtitle: const Text('Alert once when presence is detected.'),
+              value: controller.settings.alertsEnabled,
+              onChanged: controller.setAlertsEnabled,
+            ),
+          ],
         ],
       ),
     );

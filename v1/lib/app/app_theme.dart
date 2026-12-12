@@ -7,6 +7,8 @@ import '../models/app_settings.dart';
 class GhostThemeTokens extends ThemeExtension<GhostThemeTokens> {
   const GhostThemeTokens({
     required this.visualTheme,
+    required this.canvasGradient,
+    required this.scopeGradient,
     required this.scopeSurface,
     required this.scopeInk,
     required this.scopeMuted,
@@ -16,6 +18,8 @@ class GhostThemeTokens extends ThemeExtension<GhostThemeTokens> {
   });
 
   final GhostHunterVisualTheme visualTheme;
+  final Gradient canvasGradient;
+  final Gradient scopeGradient;
   final Color scopeSurface;
   final Color scopeInk;
   final Color scopeMuted;
@@ -26,6 +30,8 @@ class GhostThemeTokens extends ThemeExtension<GhostThemeTokens> {
   @override
   GhostThemeTokens copyWith({
     GhostHunterVisualTheme? visualTheme,
+    Gradient? canvasGradient,
+    Gradient? scopeGradient,
     Color? scopeSurface,
     Color? scopeInk,
     Color? scopeMuted,
@@ -35,6 +41,8 @@ class GhostThemeTokens extends ThemeExtension<GhostThemeTokens> {
   }) {
     return GhostThemeTokens(
       visualTheme: visualTheme ?? this.visualTheme,
+      canvasGradient: canvasGradient ?? this.canvasGradient,
+      scopeGradient: scopeGradient ?? this.scopeGradient,
       scopeSurface: scopeSurface ?? this.scopeSurface,
       scopeInk: scopeInk ?? this.scopeInk,
       scopeMuted: scopeMuted ?? this.scopeMuted,
@@ -51,6 +59,8 @@ class GhostThemeTokens extends ThemeExtension<GhostThemeTokens> {
     }
     return GhostThemeTokens(
       visualTheme: t < 0.5 ? visualTheme : other.visualTheme,
+      canvasGradient: Gradient.lerp(canvasGradient, other.canvasGradient, t)!,
+      scopeGradient: Gradient.lerp(scopeGradient, other.scopeGradient, t)!,
       scopeSurface: Color.lerp(scopeSurface, other.scopeSurface, t)!,
       scopeInk: Color.lerp(scopeInk, other.scopeInk, t)!,
       scopeMuted: Color.lerp(scopeMuted, other.scopeMuted, t)!,
@@ -61,47 +71,72 @@ class GhostThemeTokens extends ThemeExtension<GhostThemeTokens> {
   }
 }
 
-ThemeMode themeModeFor(GhostHunterVisualTheme visualTheme) =>
-    visualTheme == GhostHunterVisualTheme.educational
-    ? ThemeMode.light
-    : ThemeMode.dark;
-
-GhostThemeTokens scopeThemeFor(GhostHunterVisualTheme visualTheme) =>
+GhostThemeTokens themeTokensFor(GhostHunterVisualTheme visualTheme) =>
     switch (visualTheme) {
       GhostHunterVisualTheme.educational => const GhostThemeTokens(
         visualTheme: GhostHunterVisualTheme.educational,
-        scopeSurface: Color(0xFF1B1C39),
-        scopeInk: Color(0xFFF7F4FF),
-        scopeMuted: Color(0xFFB9BCD8),
-        scopeSignal: Color(0xFFC4B7FF),
-        scopePresence: Color(0xFFFFC687),
-        panelRadius: 16,
+        canvasGradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFDFF3FE), Color(0xFFECF5FD), Color(0xFFF0F1FC)],
+        ),
+        scopeGradient: LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [Color(0xFF0E263C), Color(0xFF123857), Color(0xFF20608C)],
+        ),
+        scopeSurface: Color(0xFF0E263C),
+        scopeInk: Color(0xFFF3FBFF),
+        scopeMuted: Color(0xFFD0E7F4),
+        scopeSignal: Color(0xFF8AF1F6),
+        scopePresence: Color(0xFFFFD486),
+        panelRadius: 20,
       ),
       GhostHunterVisualTheme.fieldTool => const GhostThemeTokens(
         visualTheme: GhostHunterVisualTheme.fieldTool,
-        scopeSurface: Color(0xFF18231C),
-        scopeInk: Color(0xFFF1F4E7),
-        scopeMuted: Color(0xFFB1C4B3),
-        scopeSignal: Color(0xFFAADEC0),
-        scopePresence: Color(0xFFFFC275),
-        panelRadius: 10,
+        canvasGradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF3C2020), Color(0xFF26181D), Color(0xFF1A1015)],
+        ),
+        scopeGradient: LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [Color(0xFF281418), Color(0xFF482427), Color(0xFF75382C)],
+        ),
+        scopeSurface: Color(0xFF281418),
+        scopeInk: Color(0xFFFFF5EA),
+        scopeMuted: Color(0xFFFFD6BE),
+        scopeSignal: Color(0xFFFFB89C),
+        scopePresence: Color(0xFFFFE393),
+        panelRadius: 18,
       ),
       GhostHunterVisualTheme.cinematic => const GhostThemeTokens(
         visualTheme: GhostHunterVisualTheme.cinematic,
-        scopeSurface: Color(0xFF251B33),
-        scopeInk: Color(0xFFF5EDFC),
-        scopeMuted: Color(0xFFC9B9D5),
-        scopeSignal: Color(0xFFD4B9FF),
-        scopePresence: Color(0xFFFFB2BF),
-        panelRadius: 16,
+        canvasGradient: RadialGradient(
+          center: Alignment(0.7, -0.85),
+          radius: 1.3,
+          colors: [Color(0xFF352653), Color(0xFF1D1734), Color(0xFF120F23)],
+        ),
+        scopeGradient: RadialGradient(
+          center: Alignment(0.58, -0.2),
+          radius: 1.1,
+          colors: [Color(0xFF553C8B), Color(0xFF34235D), Color(0xFF21163E)],
+        ),
+        scopeSurface: Color(0xFF21163E),
+        scopeInk: Color(0xFFFCF6FF),
+        scopeMuted: Color(0xFFE7D7FA),
+        scopeSignal: Color(0xFFD6C9FF),
+        scopePresence: Color(0xFFFFB4D9),
+        panelRadius: 24,
       ),
     };
 
-ThemeData buildGhostTheme(
-  GhostHunterVisualTheme visualTheme,
-  Brightness brightness,
-) {
-  final palette = _palette(visualTheme, brightness);
+ThemeData buildGhostTheme(GhostHunterVisualTheme visualTheme) {
+  final brightness = visualTheme == GhostHunterVisualTheme.educational
+      ? Brightness.light
+      : Brightness.dark;
+  final palette = _palette(visualTheme);
   final scheme =
       ColorScheme.fromSeed(
         seedColor: palette.primary,
@@ -126,20 +161,16 @@ ThemeData buildGhostTheme(
         outline: palette.outline,
         outlineVariant: palette.outlineVariant,
       );
-  final scope = scopeThemeFor(visualTheme);
-  final radius = scope.panelRadius;
-  final railIndicatorShape = RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(10),
-  );
-  final actionShape = RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(radius * 0.55),
-  );
+  final tokens = themeTokensFor(visualTheme);
+  final radius = tokens.panelRadius;
+  const roundedControl = StadiumBorder();
   final textTheme = _textTheme(scheme);
 
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
     colorScheme: scheme,
+    fontFamily: _fontFamily,
     textTheme: textTheme,
     scaffoldBackgroundColor: scheme.surface,
     appBarTheme: AppBarTheme(
@@ -159,7 +190,7 @@ ThemeData buildGhostTheme(
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: scheme.surfaceContainerLowest,
       indicatorColor: scheme.primaryContainer,
-      indicatorShape: railIndicatorShape,
+      indicatorShape: roundedControl,
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
           color: states.contains(WidgetState.selected)
@@ -167,12 +198,18 @@ ThemeData buildGhostTheme(
               : scheme.onSurfaceVariant,
         ),
       ),
-      labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => textTheme.labelMedium?.copyWith(
+          color: states.contains(WidgetState.selected)
+              ? scheme.onSurface
+              : scheme.onSurfaceVariant,
+        ),
+      ),
     ),
     navigationRailTheme: NavigationRailThemeData(
       backgroundColor: scheme.surfaceContainerLowest,
       indicatorColor: scheme.primaryContainer,
-      indicatorShape: railIndicatorShape,
+      indicatorShape: roundedControl,
       selectedIconTheme: IconThemeData(color: scheme.onPrimaryContainer),
       unselectedIconTheme: IconThemeData(color: scheme.onSurfaceVariant),
       unselectedLabelTextStyle: textTheme.labelLarge?.copyWith(
@@ -194,7 +231,7 @@ ThemeData buildGhostTheme(
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(48, 48),
-        shape: actionShape,
+        shape: roundedControl,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -202,20 +239,20 @@ ThemeData buildGhostTheme(
         minimumSize: const Size(48, 48),
         foregroundColor: scheme.onSurface,
         side: BorderSide(color: scheme.outline),
-        shape: actionShape,
+        shape: roundedControl,
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         minimumSize: const Size(48, 48),
-        shape: actionShape,
+        shape: roundedControl,
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: scheme.surfaceContainer,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(radius * 0.66),
+        borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(color: scheme.outlineVariant),
       ),
     ),
@@ -226,26 +263,28 @@ ThemeData buildGhostTheme(
     progressIndicatorTheme: ProgressIndicatorThemeData(
       linearMinHeight: 4,
       linearTrackColor: scheme.surfaceContainerHigh,
+      borderRadius: BorderRadius.circular(4),
     ),
     dividerTheme: DividerThemeData(color: scheme.outlineVariant),
-    extensions: [scope],
+    extensions: [tokens],
     visualDensity: VisualDensity.standard,
   );
 }
 
+const _fontFamily = 'Google Sans Flex';
+
 TextTheme _textTheme(ColorScheme scheme) {
-  final base = ThemeData(brightness: scheme.brightness).textTheme.apply(
-    bodyColor: scheme.onSurface,
-    displayColor: scheme.onSurface,
-  );
+  final base = ThemeData(brightness: scheme.brightness, fontFamily: _fontFamily)
+      .textTheme
+      .apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
   const display = TextStyle(
-    fontFamily: 'Barlow Semi Condensed',
     fontWeight: FontWeight.w700,
     height: 1.05,
-    letterSpacing: -0.3,
+    letterSpacing: -1.0,
+    fontVariations: [FontVariation('ROND', 94), FontVariation.weight(730)],
   );
   return base.copyWith(
-    displaySmall: base.displaySmall?.merge(display).copyWith(fontSize: 51),
+    displaySmall: base.displaySmall?.merge(display).copyWith(fontSize: 49),
     headlineLarge: base.headlineLarge?.merge(display).copyWith(fontSize: 40),
     titleLarge: base.titleLarge?.copyWith(fontWeight: FontWeight.w700),
     titleMedium: base.titleMedium?.copyWith(fontWeight: FontWeight.w700),
@@ -253,89 +292,66 @@ TextTheme _textTheme(ColorScheme scheme) {
   );
 }
 
-_GhostPalette _palette(
-  GhostHunterVisualTheme visualTheme,
-  Brightness brightness,
-) {
-  final dark = brightness == Brightness.dark;
-  return switch (visualTheme) {
-    GhostHunterVisualTheme.educational => _GhostPalette(
-      primary: dark ? const Color(0xFFC6BBFF) : const Color(0xFF4D3DA5),
-      onPrimary: dark ? const Color(0xFF281B64) : Colors.white,
-      primaryContainer: dark
-          ? const Color(0xFF413677)
-          : const Color(0xFFE6DFFF),
-      onPrimaryContainer: dark
-          ? const Color(0xFFECE7FF)
-          : const Color(0xFF352673),
-      secondary: dark ? const Color(0xFF9CE3D1) : const Color(0xFF17645A),
-      onSecondary: dark ? const Color(0xFF003733) : Colors.white,
-      tertiary: dark ? const Color(0xFFFFCA8F) : const Color(0xFF94500D),
-      error: dark ? const Color(0xFFFFB4AB) : const Color(0xFFBA1A1A),
-      surface: dark ? const Color(0xFF17182B) : const Color(0xFFEEEFF7),
-      onSurface: dark ? const Color(0xFFEDEAFF) : const Color(0xFF20213B),
-      muted: dark ? const Color(0xFFBDBCD5) : const Color(0xFF555873),
-      surfaceLowest: dark ? const Color(0xFF121326) : const Color(0xFFFCFCFF),
-      surfaceLow: dark ? const Color(0xFF202239) : const Color(0xFFF9F9FE),
-      surfaceContainer: dark
-          ? const Color(0xFF252741)
-          : const Color(0xFFF0F0FA),
-      surfaceHigh: dark ? const Color(0xFF30324C) : const Color(0xFFE2E2F0),
-      outline: dark ? const Color(0xFF9899B5) : const Color(0xFF71748C),
-      outlineVariant: dark ? const Color(0xFF42445F) : const Color(0xFFDADBE9),
-    ),
-    GhostHunterVisualTheme.fieldTool => _GhostPalette(
-      primary: dark ? const Color(0xFFE4BA65) : const Color(0xFF725800),
-      onPrimary: dark ? const Color(0xFF3D2E00) : Colors.white,
-      primaryContainer: dark
-          ? const Color(0xFF544100)
-          : const Color(0xFFFFE17E),
-      onPrimaryContainer: dark
-          ? const Color(0xFFFFE17E)
-          : const Color(0xFF241A00),
-      secondary: dark ? const Color(0xFF9CC69C) : const Color(0xFF356B3E),
-      onSecondary: dark ? const Color(0xFF0A3818) : Colors.white,
-      tertiary: dark ? const Color(0xFFF3A184) : const Color(0xFF98472E),
-      error: dark ? const Color(0xFFFFB4AB) : const Color(0xFFBA1A1A),
-      surface: dark ? const Color(0xFF101511) : const Color(0xFFF7F5EB),
-      onSurface: dark ? const Color(0xFFE2E7DC) : const Color(0xFF1A1C17),
-      muted: dark ? const Color(0xFFB7C5B9) : const Color(0xFF485849),
-      surfaceLowest: dark ? const Color(0xFF090D0A) : Colors.white,
-      surfaceLow: dark ? const Color(0xFF171D18) : const Color(0xFFF0EEE4),
-      surfaceContainer: dark
-          ? const Color(0xFF1D241E)
-          : const Color(0xFFEAE8DE),
-      surfaceHigh: dark ? const Color(0xFF283029) : const Color(0xFFE1DFD5),
-      outline: dark ? const Color(0xFF899487) : const Color(0xFF6B7468),
-      outlineVariant: dark ? const Color(0xFF3C463C) : const Color(0xFFC0C8BC),
-    ),
-    GhostHunterVisualTheme.cinematic => _GhostPalette(
-      primary: dark ? const Color(0xFFD4C7F1) : const Color(0xFF604D8E),
-      onPrimary: dark ? const Color(0xFF37265F) : Colors.white,
-      primaryContainer: dark
-          ? const Color(0xFF4E3C76)
-          : const Color(0xFFE9DDFF),
-      onPrimaryContainer: dark
-          ? const Color(0xFFE9DDFF)
-          : const Color(0xFF211047),
-      secondary: dark ? const Color(0xFFB9A5D5) : const Color(0xFF675474),
-      onSecondary: dark ? const Color(0xFF30253B) : Colors.white,
-      tertiary: dark ? const Color(0xFFFFB2B8) : const Color(0xFFA9374B),
-      error: dark ? const Color(0xFFFFB4AB) : const Color(0xFFBA1A1A),
-      surface: dark ? const Color(0xFF100E18) : const Color(0xFFFFF7FB),
-      onSurface: dark ? const Color(0xFFE9E0EE) : const Color(0xFF201A20),
-      muted: dark ? const Color(0xFFC7B9CF) : const Color(0xFF62536A),
-      surfaceLowest: dark ? const Color(0xFF09070F) : Colors.white,
-      surfaceLow: dark ? const Color(0xFF191621) : const Color(0xFFF9EEF5),
-      surfaceContainer: dark
-          ? const Color(0xFF211D2A)
-          : const Color(0xFFF2E8EF),
-      surfaceHigh: dark ? const Color(0xFF2C2736) : const Color(0xFFECE2E9),
-      outline: dark ? const Color(0xFF978D9C) : const Color(0xFF7A7079),
-      outlineVariant: dark ? const Color(0xFF4A424F) : const Color(0xFFCDC2CB),
-    ),
-  };
-}
+_GhostPalette _palette(GhostHunterVisualTheme visualTheme) =>
+    switch (visualTheme) {
+      GhostHunterVisualTheme.educational => const _GhostPalette(
+        primary: Color(0xFF16567F),
+        onPrimary: Colors.white,
+        primaryContainer: Color(0xFFCCE9FA),
+        onPrimaryContainer: Color(0xFF113C55),
+        secondary: Color(0xFF0E6F6B),
+        onSecondary: Colors.white,
+        tertiary: Color(0xFF97430B),
+        error: Color(0xFFBA1A1A),
+        surface: Color(0xFFEBF5FB),
+        onSurface: Color(0xFF14324A),
+        muted: Color(0xFF476278),
+        surfaceLowest: Color(0xFFF8FCFF),
+        surfaceLow: Color(0xFFF8FCFF),
+        surfaceContainer: Color(0xFFEDF6FB),
+        surfaceHigh: Color(0xFFDDEDF8),
+        outline: Color(0xFF58778E),
+        outlineVariant: Color(0xFFCDDFEA),
+      ),
+      GhostHunterVisualTheme.fieldTool => const _GhostPalette(
+        primary: Color(0xFFFFAD89),
+        onPrimary: Color(0xFF471B12),
+        primaryContainer: Color(0xFF613126),
+        onPrimaryContainer: Color(0xFFFFDCC8),
+        secondary: Color(0xFFEBC699),
+        onSecondary: Color(0xFF3E2815),
+        tertiary: Color(0xFFFFE393),
+        error: Color(0xFFFFB4AB),
+        surface: Color(0xFF26181D),
+        onSurface: Color(0xFFFFF2E9),
+        muted: Color(0xFFDEC3B8),
+        surfaceLowest: Color(0xFF211316),
+        surfaceLow: Color(0xFF301E22),
+        surfaceContainer: Color(0xFF3A2529),
+        surfaceHigh: Color(0xFF513034),
+        outline: Color(0xFFB68B7E),
+        outlineVariant: Color(0xFF624243),
+      ),
+      GhostHunterVisualTheme.cinematic => const _GhostPalette(
+        primary: Color(0xFFCEBCFF),
+        onPrimary: Color(0xFF33215E),
+        primaryContainer: Color(0xFF4F3A7A),
+        onPrimaryContainer: Color(0xFFF0E4FF),
+        secondary: Color(0xFFE0B9F3),
+        onSecondary: Color(0xFF452454),
+        tertiary: Color(0xFFFFB4D9),
+        error: Color(0xFFFFB4AB),
+        surface: Color(0xFF1D1734),
+        onSurface: Color(0xFFF4ECFF),
+        muted: Color(0xFFD2C1E9),
+        surfaceLowest: Color(0xFF151026),
+        surfaceLow: Color(0xFF261C3D),
+        surfaceContainer: Color(0xFF302449),
+        surfaceHigh: Color(0xFF3E2F58),
+        outline: Color(0xFFA995C2),
+        outlineVariant: Color(0xFF564468),
+      ),
+    };
 
 class _GhostPalette {
   const _GhostPalette({

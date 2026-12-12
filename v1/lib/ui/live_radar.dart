@@ -6,7 +6,10 @@ import 'package:flutter/material.dart';
 import '../app/app_theme.dart';
 import '../detector/detector.dart';
 
-/// The rolling window plotted in time order, with the newest reading at right.
+const _scopeRadiusFraction = 0.43;
+const _readoutRadiusFraction = 0.57;
+
+/// The rolling window plotted clockwise, with the newest reading at lower right.
 class LiveRadar extends StatefulWidget {
   const LiveRadar({
     super.key,
@@ -83,33 +86,42 @@ class _LiveRadarState extends State<LiveRadar>
             palette: palette,
             echo: _echo,
           ),
-          child: Center(
-            child: FractionallySizedBox(
-              widthFactor: 0.50,
-              heightFactor: 0.40,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      rssi?.toString() ?? '—',
-                      style: theme.textTheme.displaySmall?.copyWith(
-                        color: palette.scopeInk,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final diameter =
+                  constraints.biggest.shortestSide *
+                  _scopeRadiusFraction *
+                  _readoutRadiusFraction *
+                  2;
+              return Center(
+                child: SizedBox(
+                  width: diameter * 0.82,
+                  height: diameter * 0.66,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          rssi?.toString() ?? '—',
+                          style: theme.textTheme.displaySmall?.copyWith(
+                            color: palette.scopeInk,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                        Text(
+                          'RSSI · dBm',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: palette.scopeMuted,
+                            letterSpacing: 1.1,
+                          ),
+                        ),
+                      ],
                     ),
-                    Text(
-                      'RSSI · dBm',
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: palette.scopeMuted,
-                        letterSpacing: 1.1,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
       ),
@@ -138,11 +150,18 @@ class _ScopePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
-    final radius = size.shortestSide * 0.45;
+    final radius = size.shortestSide * _scopeRadiusFraction;
     final grid = Paint()
-      ..color = palette.scopeMuted.withValues(alpha: 0.20)
+      ..color = palette.scopeInk.withValues(alpha: 0.20)
       ..style = PaintingStyle.stroke;
-    for (final ring in [0.43, 0.61, 0.79, 0.97]) {
+    final readoutRadius = radius * _readoutRadiusFraction;
+    canvas.drawCircle(
+      center,
+      readoutRadius,
+      Paint()..color = palette.scopeSurface.withValues(alpha: 0.60),
+    );
+    canvas.drawCircle(center, readoutRadius, grid);
+    for (final ring in [0.69, 0.84, 0.99]) {
       canvas.drawArc(
         Rect.fromCircle(center: center, radius: radius * ring),
         _start,
@@ -152,40 +171,71 @@ class _ScopePainter extends CustomPainter {
       );
     }
 
-    final ticks = Paint()..strokeCap = StrokeCap.round;
+    final segments = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    final rim = Rect.fromCircle(center: center, radius: radius * 1.09);
+    final step = _sweep / (windowSize - 1);
+    final segmentSpan = math.min(step * 0.60, 0.23);
     final trace = Paint()
+      ..style = PaintingStyle.stroke
       ..strokeWidth = 2.4
       ..strokeCap = StrokeCap.round;
+    final segment = Path();
+    final halfStep = step / 2;
+    final controlScale = 0.5 / math.cos(halfStep);
     final firstReading = windowSize - readings.length;
     Offset? previous;
     for (var slot = 0; slot < windowSize; slot++) {
-      final angle = _start + _sweep * slot / (windowSize - 1);
+      final angle = _start + step * slot;
       final reading = slot < firstReading
           ? null
           : readings[slot - firstReading];
       final signal = reading?.state == PresenceState.present
           ? palette.scopePresence
           : palette.scopeSignal;
-      ticks
+      segments
         ..color = reading == null
             ? palette.scopeMuted.withValues(alpha: 0.25)
             : signal.withValues(alpha: fresh ? 0.86 : 0.32)
-        ..strokeWidth = reading == null ? 1 : 2;
-      final tickEnd = _point(center, angle, radius * 1.10);
-      canvas.drawLine(_point(center, angle, radius * 1.02), tickEnd, ticks);
+        ..strokeWidth = reading == null ? 1.25 : 2.4;
+      canvas.drawArc(
+        rim,
+        angle - segmentSpan / 2,
+        segmentSpan,
+        false,
+        segments,
+      );
       if (reading == null) continue;
       if (reading.stateChanged && reading.isPresent) {
-        canvas.drawCircle(tickEnd, 2.6, ticks);
+        canvas.drawCircle(
+          _point(center, angle, radius * 1.16),
+          2.5,
+          Paint()..color = segments.color,
+        );
       }
 
       // WiFi RSSI is typically between -100 and -30 dBm. Higher values
       // plot farther from the center. Keep the scale fixed across samples.
       final normalized = ((reading.sample.rssi + 100) / 70).clamp(0.0, 1.0);
-      final point = _point(center, angle, radius * (0.43 + 0.54 * normalized));
+      final sampleRadius = radius * (0.62 + 0.37 * normalized);
+      final point = _point(center, angle, sampleRadius);
       trace.color = signal.withValues(alpha: fresh ? 0.92 : 0.38);
-      if (previous != null) canvas.drawLine(previous, point, trace);
+      if (previous != null) {
+        // Follow the dial's rim between samples, even on short windows.
+        final controlRadius =
+            ((previous - center).distance + sampleRadius) * controlScale;
+        final control = _point(center, angle - halfStep, controlRadius);
+        segment
+          ..reset()
+          ..moveTo(previous.dx, previous.dy)
+          ..quadraticBezierTo(control.dx, control.dy, point.dx, point.dy);
+        canvas.drawPath(segment, trace);
+      }
       if (slot == windowSize - 1) {
         _drawLatest(canvas, point, trace.color, reading);
+      } else if (windowSize <= 24) {
+        canvas.drawCircle(point, 1.6, Paint()..color = trace.color);
       }
       previous = point;
     }

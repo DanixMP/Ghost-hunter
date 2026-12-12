@@ -34,13 +34,13 @@ The phone remains connected to a router or second-phone hotspot and is placed st
 - Supports synthetic and CSV replay signal sources for laptop testing.
 - Persists calibration and detector settings locally.
 - Logs samples and experiment outcomes to CSV for sharing.
-- Provides Educational, Paranormal Field Tool, and Cinematic Ghost Hunt themes over the same detector behavior.
+- Provides Glacier, Ember, and Afterdark themes over the same detector behavior.
 - Device RSSI refresh rates vary and must be measured on real hardware.
 - A stationary person and motion far from the phone-router path may not be detected.
 
 ## Brand Commitments
 
-The product name is Ghost Hunter. Educational is the default interface and explains detector decisions. Paranormal Field Tool and Cinematic Ghost Hunt are selectable presentation themes. Themed language may be spooky, but evidence, limitations, errors, and controls remain literal and clear.
+The product name is Ghost Hunter. Glacier is the default interface and explains detector decisions. Ember and Afterdark are selectable presentation themes. Themed language may be spooky, but evidence, limitations, errors, and controls remain literal and clear.
 
 ## Evidence on Hand
 

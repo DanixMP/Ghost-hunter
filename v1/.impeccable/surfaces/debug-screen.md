@@ -4,22 +4,22 @@ Mode: Operate. Audience: students and experimenters running an RSSI motion trial
 
 ## Direction contract
 
-**THESIS:** A detector decision should be legible beside the exact signal window that produced it. Hunt pairs a contact-sheet-inspired signal plate with a practical evidence and capture panel.
+**THESIS:** A detector decision should be legible beside the exact signal window that produced it. Hunt pairs a circular signal scope with a practical evidence and capture panel.
 
-**OWN-WORLD:** Educational pairs pale lavender paper with a deep indigo plate, lilac readings, and amber detection marks. Field Tool uses moss and gold; Cinematic uses plum and rose. Condensed display type is reserved for headings, state, and the dial readout.
+**OWN-WORLD:** Rounded Google Sans Flex, Cupertino glyphs, and circular controls tie together three palettes. Glacier has a light blue canvas and a cool cyan scope; Ember moves from warm copper to charcoal; Afterdark puts a violet spotlight against midnight plum. Warm detection marks sit apart from the regular signal in each palette.
 
 **STORY:** Read the state and its cause, start or export a capture, then inspect signal history. Tune owns calibration and response; Trials owns the audit and recorded outcomes. The browser labels its synthetic source at all times.
 
-**FIRST VIEWPORT:** The labeled desktop rail frames the Hunt heading, a wide signal plate to the left of the evidence and recording controls, and a time trace below. Compact widths stack the plate, evidence, and chart above a three-destination navigation bar.
+**FIRST VIEWPORT:** Hunt puts the live detector state beside a circular signal plot. The evidence table and recording actions sit to the right when there is room, with RSSI history below. Compact widths stack the same information above a labeled bar.
 
-**FORM:** Long-exposure contact sheets, grounded candidate 3, `seed:84b70ae09c7be21d`. The arc is ordered by time: new readings leave a brief echo and detections leave a distinct mark. There is no free-running sweep. Reduced motion retains static markers and status labels.
+**FORM:** The requested circular, gradient UI builds on the rolling-window layout from `seed:84b70ae09c7be21d`. Read time clockwise along the dial's segmented rim. New readings leave a brief echo and detection onsets receive a separate mark. Reduced motion retains the marks and labels.
 
-**FINISH:** unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+**FINISH:** Check the scope, controls, and palette changes at desktop and compact widths, including with reduced motion. Record shared rules in `DESIGN.md`.
 
 ## Constraints
 
 - Android Material 3 navigation and controls.
-- Educational is the default and explains live decisions.
+- Glacier is the default and explains live decisions.
 - Themes alter presentation only, never detector calculations or evidence.
 - Color never carries presence or freshness state alone.
 - No fabricated physical measurements.

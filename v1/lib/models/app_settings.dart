@@ -1,19 +1,17 @@
+// IDs are persisted in settings; theme labels can change independently.
 enum GhostHunterVisualTheme { educational, fieldTool, cinematic }
 
 extension GhostHunterVisualThemeLabel on GhostHunterVisualTheme {
   String get label => switch (this) {
-    GhostHunterVisualTheme.educational => 'Educational',
-    GhostHunterVisualTheme.fieldTool => 'Paranormal Field Tool',
-    GhostHunterVisualTheme.cinematic => 'Cinematic Ghost Hunt',
+    GhostHunterVisualTheme.educational => 'Glacier',
+    GhostHunterVisualTheme.fieldTool => 'Ember',
+    GhostHunterVisualTheme.cinematic => 'Afterdark',
   };
 
   String get description => switch (this) {
-    GhostHunterVisualTheme.educational =>
-      'Clear explanations and visible detector reasoning.',
-    GhostHunterVisualTheme.fieldTool =>
-      'A rugged, dark-first instrument for active field work.',
-    GhostHunterVisualTheme.cinematic =>
-      'A dramatic, atmospheric hunt without hiding evidence.',
+    GhostHunterVisualTheme.educational => 'Ice blue and cyan',
+    GhostHunterVisualTheme.fieldTool => 'Copper and charcoal',
+    GhostHunterVisualTheme.cinematic => 'Violet and midnight plum',
   };
 }
 

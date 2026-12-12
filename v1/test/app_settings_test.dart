@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ghost_hunter/models/app_settings.dart';
 
 void main() {
-  test('missing or unknown theme falls back to Educational', () {
+  test('missing or unknown theme falls back to Glacier', () {
     expect(
       AppSettings.fromJson(const {}).visualTheme,
       GhostHunterVisualTheme.educational,

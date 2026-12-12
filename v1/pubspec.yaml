@@ -31,14 +31,14 @@ dependencies:
   flutter:
     sdk: flutter
 
+  cupertino_icons: ^1.0.8
   wifi_iot: ^0.3.19+3
   permission_handler: 12.0.1
   path_provider: ^2.1.6
   share_plus: 11.1.0
   shared_preferences: 2.5.3
-  neubrutalism_ui: ^2.0.2
-  orient_ui: ^0.7.0
   animations: ^2.2.0
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:
@@ -68,13 +68,12 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/fonts/OFL.txt
+    - assets/fonts/GoogleSansFlex-OFL.txt
 
   fonts:
-    - family: Barlow Semi Condensed
+    - family: Google Sans Flex
       fonts:
-        - asset: assets/fonts/BarlowSemiCondensed-Bold.ttf
-          weight: 700
+        - asset: assets/fonts/GoogleSansFlex.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

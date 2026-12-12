@@ -7,15 +7,15 @@ Ghost Hunter is a Flutter experiment harness for detecting motion-like changes i
 - Connected-network RSSI polling through `wifi_iot`
 - Pure Dart rolling-variance detector with hysteresis and presence hold
 - Persisted 20-second empty-room calibration
-- Adjustable window, sensitivity, hold time, sound, and vibration
+- Adjustable window, sensitivity, and hold time, with sound and vibration alerts on Android
 - Per-sample CSV logs with variance, thresholds, and state
 - CSV sharing through the Android share sheet, including session settings and field outcomes
 - Synthetic and CSV replay signal sources
 - Two-minute device signal audit
 - Persisted three-run field protocol for all five planned scenarios
 - Hunt, Tune, and Trials navigation that adapts from phone bar to expanded rail
-- Persistent Educational, Paranormal Field Tool, and Cinematic Ghost Hunt themes
-- A rolling signal scope that echoes incoming samples and marks presence detections
+- Three persistent gradient themes in **Tune → Interface theme**: Glacier, Ember, and Afterdark
+- Cupertino icons, rounded Google Sans Flex typography, and a circular rolling scope that echoes incoming readings and marks detections
 - Compact page swipes, wide-screen transitions, and animated capture progress that respect reduced-motion settings
 - Live sample freshness, measured window span in Hunt, and an estimated response time in Tune
 

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../app/app_theme.dart';
@@ -31,7 +32,7 @@ class SignalErrorBanner extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.wifi_off, color: scheme.onErrorContainer),
+              Icon(CupertinoIcons.wifi_slash, color: scheme.onErrorContainer),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -76,7 +77,7 @@ class SignalErrorBanner extends StatelessWidget {
                 tooltip: 'Dismiss error',
                 onPressed: onDismiss,
                 color: scheme.onErrorContainer,
-                icon: const Icon(Icons.close),
+                icon: const Icon(CupertinoIcons.xmark),
               ),
             ],
           ),

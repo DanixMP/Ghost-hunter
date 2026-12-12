@@ -1,12 +1,11 @@
-import 'dart:convert';
-import 'dart:typed_data';
+import 'dart:async';
+import 'dart:js_interop';
 
-import 'package:share_plus/share_plus.dart';
+import 'package:web/web.dart' as web;
 
 import 'log_document.dart';
 
-/// Keeps the CSV in memory because browsers have no writable file system.
-/// Sharing hands the bytes to the browser download / share sheet instead.
+/// Keeps the current CSV in memory until the user downloads it.
 class WebLogDocument implements LogDocument {
   WebLogDocument(this.name);
 
@@ -19,14 +18,27 @@ class WebLogDocument implements LogDocument {
   @override
   Future<bool> exists() async => true;
 
-  @override
-  XFile toXFile() => XFile.fromData(
-    Uint8List.fromList(utf8.encode(_buffer.toString())),
-    name: name,
-    mimeType: 'text/csv',
-  );
-
   void writeLine(String line) => _buffer.writeln(line);
+
+  void _download() {
+    final blob = web.Blob(
+      [_buffer.toString().toJS].toJS,
+      web.BlobPropertyBag(type: 'text/csv;charset=utf-8'),
+    );
+    final url = web.URL.createObjectURL(blob);
+    final link = web.HTMLAnchorElement()
+      ..href = url
+      ..download = name
+      ..style.display = 'none';
+    try {
+      web.document.body!.appendChild(link);
+      link.click();
+    } finally {
+      link.remove();
+      // Let the browser start reading the blob before releasing its URL.
+      Timer(const Duration(seconds: 1), () => web.URL.revokeObjectURL(url));
+    }
+  }
 }
 
 Future<LogDocument?> findLatestLog() async => null;
@@ -47,6 +59,11 @@ Future<void> closeLog(LogDocument document) async {}
 
 Future<LogDocument> writeLog(String fileName, String contents) async {
   final document = WebLogDocument(fileName);
-  document.writeLine(contents);
+  document._buffer.write(contents);
   return document;
+}
+
+Future<void> exportLogs(LogDocument samples, LogDocument trials) async {
+  (samples as WebLogDocument)._download();
+  (trials as WebLogDocument)._download();
 }

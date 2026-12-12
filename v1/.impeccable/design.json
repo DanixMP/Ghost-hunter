@@ -1,86 +1,62 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-20T19:06:27.7086232+03:30",
+  "generatedAt": "2026-12-12T03:20:16+03:30",
   "title": "Design System: Ghost Hunter",
   "extensions": {
     "colorMeta": {
-      "educational-blue": { "role": "primary", "displayName": "Teaching Blue", "tonalRamp": ["#001A42", "#002D6B", "#164480", "#2458A6", "#6F91D4", "#AFC6FF", "#D9E3FF", "#F3F6FF"] },
-      "educational-teal": { "role": "secondary", "displayName": "Evidence Teal", "tonalRamp": ["#00201D", "#003733", "#00504A", "#006B63", "#3A948B", "#73D7CC", "#A9F0E6", "#E7FFFA"] },
-      "field-amber": { "role": "primary", "displayName": "Instrument Amber", "tonalRamp": ["#241A00", "#3D2E00", "#544100", "#725800", "#A68528", "#E4BA65", "#FFE17E", "#FFF3C4"] },
-      "field-green": { "role": "secondary", "displayName": "Field Green", "tonalRamp": ["#071F0E", "#0A3818", "#22532C", "#356B3E", "#679568", "#9CC69C", "#C5EBC2", "#EDFFE8"] },
-      "cinematic-violet": { "role": "primary", "displayName": "Deep Violet", "tonalRamp": ["#211047", "#37265F", "#4E3C76", "#604D8E", "#8F79BD", "#D4C7F1", "#E9DDFF", "#FAF2FF"] },
-      "cinematic-signal": { "role": "tertiary", "displayName": "Signal Red", "tonalRamp": ["#3F0010", "#65001E", "#8B1934", "#A9374B", "#D36A78", "#FFB2B8", "#FFD9DC", "#FFF0F1"] }
+      "glacier-primary": { "role": "primary", "displayName": "Glacier Blue" },
+      "glacier-signal": { "role": "secondary", "displayName": "Glacier Cyan" },
+      "glacier-presence": { "role": "tertiary", "displayName": "Glacier Amber" },
+      "ember-primary": { "role": "primary", "displayName": "Ember Copper" },
+      "ember-signal": { "role": "secondary", "displayName": "Ember Peach" },
+      "ember-presence": { "role": "tertiary", "displayName": "Ember Gold" },
+      "afterdark-primary": { "role": "primary", "displayName": "Afterdark Violet" },
+      "afterdark-signal": { "role": "secondary", "displayName": "Afterdark Lilac" },
+      "afterdark-presence": { "role": "tertiary", "displayName": "Afterdark Rose" }
     },
     "typographyMeta": {
-      "educational": { "displayName": "Educational", "purpose": "Clear explanations and standard Material controls." },
-      "field": { "displayName": "Field Tool", "purpose": "Condensed measurement and state typography." },
-      "cinematic-display": { "displayName": "Cinematic Display", "purpose": "Major radar state and destination titles only." },
-      "controls": { "displayName": "Controls", "purpose": "Literal Android actions and settings in every theme." }
+      "display": { "displayName": "Rounded display", "purpose": "Page titles, detector state, and the RSSI readout." },
+      "body": { "displayName": "Body and controls", "purpose": "Explanations, evidence, and action labels." }
     },
     "shadows": [],
     "motion": [
-      { "name": "theme-change", "value": "180ms", "purpose": "Theme preview selection feedback." },
-      { "name": "page-swipe", "value": "420ms easeOutCubic", "purpose": "Crystal navigation tap-to-page movement on compact layouts." },
-      { "name": "shared-axis", "value": "360ms horizontal", "purpose": "Animations package transition between expanded destinations." },
-      { "name": "state-change", "value": "220ms", "purpose": "Detector state color and text transition." },
-      { "name": "radar-cycle", "value": "3000ms linear", "purpose": "Live sweep, stopped for stale readings, hidden tabs, and reduced motion." }
+      { "name": "theme-change", "value": "360ms easeOutCubic", "purpose": "Transition between interface palettes." },
+      { "name": "compact-navigation", "value": "260ms easeOutCubic", "purpose": "Slide between adjacent destinations." },
+      { "name": "shared-axis", "value": "240ms horizontal", "purpose": "Move between destinations on the desktop rail." },
+      { "name": "scope-echo", "value": "260ms / 460ms", "purpose": "Mark a fresh sample or a detection onset." },
+      { "name": "capture-progress", "value": "240ms easeOutCubic", "purpose": "Advance the calibration and audit progress bars." }
     ],
     "breakpoints": [
-      { "name": "navigation-rail", "value": "960dp" },
-      { "name": "tune-pair", "value": "1000dp" },
-      { "name": "hunt-split", "value": "1100dp" },
-      { "name": "content-max", "value": "1240dp" }
+      { "name": "wide-page-gutters", "value": "700dp" },
+      { "name": "two-column-content", "value": "824dp" },
+      { "name": "navigation-rail", "value": "940dp" },
+      { "name": "content-max", "value": "1260dp" }
     ]
   },
   "components": [
     {
+      "name": "Signal scope",
+      "kind": "custom",
+      "description": "Circular, clockwise plot of RSSI readings and detection onsets, with the latest value in the center."
+    },
+    {
+      "name": "Theme selector",
+      "kind": "custom",
+      "description": "Three circular gradient previews with a single persistent selection."
+    },
+    {
       "name": "Navigation",
       "kind": "nav",
-      "description": "Three Material destinations with compact bar and expanded rail variants.",
-      "html": "<nav class=\"ds-nav\"><b>Hunt</b><span>Tune</span><span>Trials</span></nav>",
-      "css": ".ds-nav{display:flex;gap:8px;padding:10px;border-radius:18px;background:#EDF2F1;color:#171D1C;font:500 14px Roboto,sans-serif}.ds-nav>*{flex:1;padding:12px;text-align:center;border-radius:12px}.ds-nav b{background:#D9E3FF;color:#001A42}"
-    },
-    {
-      "name": "Educational Decision Panel",
-      "kind": "card",
-      "refersTo": "educational-panel",
-      "description": "Three-step explanation of signal, variance, and response window.",
-      "html": "<section class=\"ds-education\"><strong>How this decision was made</strong><p>1. Read the signal</p><p>2. Measure movement</p><p>3. Complete the window</p></section>",
-      "css": ".ds-education{padding:20px;border-radius:18px;background:#D9E3FF;color:#001A42;font:400 14px Roboto,sans-serif}.ds-education strong{font-size:16px}.ds-education p{margin:12px 0 0}"
-    },
-    {
-      "name": "Field Tool Panel",
-      "kind": "card",
-      "refersTo": "field-panel",
-      "description": "Compact dark equipment surface with condensed labels.",
-      "html": "<section class=\"ds-field\"><strong>SECTOR CLEAR</strong><span>2.0 SAMPLES / SEC</span></section>",
-      "css": ".ds-field{display:grid;gap:8px;padding:20px;border-radius:8px;background:#171D18;color:#E2E7DC;font-family:'Arial Narrow',sans-serif}.ds-field strong{color:#9CC69C;font-size:24px;letter-spacing:.04em}.ds-field span{color:#E4BA65;font-size:12px;letter-spacing:.08em}"
-    },
-    {
-      "name": "Cinematic State",
-      "kind": "custom",
-      "description": "Atmospheric state treatment that retains literal supporting evidence.",
-      "html": "<div class=\"ds-cinema\"><strong>THE ROOM IS QUIET</strong><span>Variance remains below the trigger</span></div>",
-      "css": ".ds-cinema{display:grid;gap:8px;padding:24px;border-radius:22px;background:#191621;color:#E9E0EE;text-align:center}.ds-cinema strong{font:700 28px Georgia,serif;color:#D4C7F1}.ds-cinema span{font:400 14px Roboto,sans-serif}"
-    },
-    {
-      "name": "Theme Selector",
-      "kind": "custom",
-      "description": "Visible palette previews with persistent single selection.",
-      "html": "<button class=\"ds-theme\"><i></i><i></i><i></i><strong>Educational</strong><span>Clear explanations and visible detector reasoning.</span></button>",
-      "css": ".ds-theme{display:grid;grid-template-columns:22px 22px 22px 1fr;gap:6px;padding:14px;border:2px solid #2458A6;border-radius:14px;background:#D9E3FF;color:#171D1C;text-align:left}.ds-theme i{width:22px;height:22px;border-radius:50%;background:#F5F8F7}.ds-theme i:nth-child(2){background:#2458A6}.ds-theme i:nth-child(3){background:#006B63}.ds-theme strong,.ds-theme span{grid-column:1/-1;font-family:Roboto,sans-serif}.ds-theme:focus-visible{outline:3px solid #006B63;outline-offset:2px}"
+      "description": "Cupertino icons in a labeled Material bottom bar or extended rail."
     }
   ],
   "narrative": {
-    "northStar": "One Signal, Three Lenses",
-    "overview": "Ghost Hunter is one auditable detector with three selectable visual worlds. Educational is the explanatory default; Paranormal Field Tool and Cinematic Ghost Hunt alter atmosphere without changing evidence or behavior.",
-    "keyCharacteristics": ["Hunt leads with state, radar, signal freshness, and decision timing.", "Tune separates calibration and detector tradeoffs from active hunting.", "Trials keeps repeated experiments and limitations together.", "Theme changes are persistent and presentation-only.", "Semantic labels accompany every color and motion state."],
+    "northStar": "One detector, three palettes",
+    "overview": "Glacier, Ember, and Afterdark change the atmosphere of Hunt, Tune, and Trials while sharing the same circular scope and evidence.",
+    "keyCharacteristics": ["Hunt pairs live state with the readings behind it.", "Tune presents the baseline, detector settings, and theme selector.", "Trials places the field protocol beside the signal audit on wide screens."],
     "rules": [
-      { "name": "The Evidence Color Rule", "body": "Presence, freshness, errors, and selection use semantic color roles consistently. Theme palettes may change hue, never meaning.", "section": "colors" },
-      { "name": "The Control Voice Rule", "body": "Every action and technical value uses literal language regardless of theme.", "section": "typography" },
-      { "name": "The Flat Instrument Rule", "body": "No theme earns decorative glass, glow cards, or arbitrary shadows. The moving radar owns atmosphere.", "section": "elevation" }
-    ],
-    "dos": ["Do keep the same information architecture and evidence across themes.", "Do show freshness and estimated window duration near live decisions.", "Do suspend hidden radar animation and stale signal sweeps.", "Do use Educational as the safe, explanatory default."],
-    "donts": ["Don't let a theme change detector settings or logged values.", "Don't use cinematic atmosphere to obscure measurements or errors.", "Don't duplicate calibration and experiment workflows across tabs.", "Don't treat a fast radar animation as proof of fresh WiFi data."]
+      { "name": "Evidence color", "body": "Presence and freshness are labeled in addition to being color-coded.", "section": "colors" },
+      { "name": "Gradient placement", "body": "Place gradients on the canvas and signal surfaces; keep detailed evidence on solid panels.", "section": "elevation" }
+    ]
   }
 }
